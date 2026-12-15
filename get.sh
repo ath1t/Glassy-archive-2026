@@ -1,17 +1,19 @@
 #!/usr/bin/env bash
-# Glassy one-line installer.
+# Glassy one-line installer with auto-fix.
 #
 #   curl -fsSL https://raw.githubusercontent.com/ath1t/Glassy/main/get.sh | bash
 #
 # Downloads Glassy (the Liquid Glass GNOME Shell extension) and installs
-# it user-level: no sudo, no apt. Undo: bash uninstall.sh, or
-#   gnome-extensions disable liquid-glass@thinkingcoding1231.gmail.com
-#   rm -rf ~/.local/share/gnome-shell/extensions/liquid-glass@thinkingcoding1231.gmail.com
+# it user-level: no sudo, no apt. Broken/stale installs are detected and
+# repaired automatically (diverged clone, incomplete download, missing
+# compiled schemas/resources, extension not enabled).
+# Undo: bash ~/.local/share/glassy/repo/uninstall.sh
 set -euo pipefail
 
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 DEST="${GLASSY_HOME:-$HOME/.local/share/glassy/repo}"
 EXT_DEST="$HOME/.local/share/gnome-shell/extensions/$UUID"
+REPO_URL="https://github.com/ath1t/Glassy.git"
 
 # --- CLI animation (real terminals only) ---------------------------------------
 ANIMATED=0
@@ -40,9 +42,13 @@ progress() { # percent label
   [ "$pct" -ge 100 ] && printf '\n'
   return 0
 }
+fix() { # auto-fix notice, on its own line
+  [ "$ANIMATED" -eq 1 ] && printf '\n'
+  echo "🔧 auto-fix: $1"
+}
 
 if [ "${GLASSY_GET_DRY_RUN:-0}" = "1" ]; then
-  echo "[dry-run] would fetch Glassy into $DEST"
+  echo "[dry-run] would fetch Glassy into $DEST (auto-fixing stale/broken copies)"
   echo "[dry-run] would install $UUID to $EXT_DEST and enable it"
   exit 0
 fi
@@ -56,61 +62,89 @@ if command -v gnome-shell >/dev/null 2>&1; then
   fi
 fi
 
-banner
-progress 10 "downloading Glassy"
-mkdir -p "$(dirname "$DEST")"
-if command -v git >/dev/null 2>&1; then
-  if [ -d "$DEST/.git" ]; then
-    # Hard-sync to upstream main: survives history rewrites / repo
-    # replacement, where pull --ff-only fails on diverging branches.
-    if ! { git -C "$DEST" fetch -q --depth 1 origin main \
-           && git -C "$DEST" reset -q --hard FETCH_HEAD; }; then
-      rm -rf "$DEST"
-      git clone --depth 1 -q https://github.com/ath1t/Glassy.git "$DEST"
+# --- download with auto-fix -----------------------------------------------------
+clone_fresh() {
+  # Never delete a directory that is not ours.
+  if [ -e "$DEST" ] && [ ! -f "$DEST/get.sh" ] && [ ! -d "$DEST/.git" ]; then
+    echo "$DEST exists and is not a Glassy checkout. Move it aside or set GLASSY_HOME." >&2
+    exit 1
+  fi
+  rm -rf "$DEST"
+  git clone --depth 1 -q "$REPO_URL" "$DEST"
+}
+download() {
+  mkdir -p "$(dirname "$DEST")"
+  if command -v git >/dev/null 2>&1; then
+    if [ -d "$DEST/.git" ]; then
+      # Hard-sync to upstream main: survives history rewrites / repo
+      # replacement, where pull --ff-only fails on diverging branches.
+      if ! { git -C "$DEST" fetch -q --depth 1 origin main \
+             && git -C "$DEST" reset -q --hard FETCH_HEAD \
+             && git -C "$DEST" clean -qfd; }; then
+        fix "stale or diverged local copy, re-cloning"
+        clone_fresh
+      fi
+    else
+      clone_fresh
     fi
   else
-    # Never delete a directory that is not ours.
+    local tmp tarball
+    tmp="$(mktemp -d)"; tarball="$tmp/glassy.tar.gz"
+    if command -v curl >/dev/null 2>&1; then
+      curl -fsSL https://codeload.github.com/ath1t/Glassy/tar.gz/refs/heads/main -o "$tarball"
+    elif command -v wget >/dev/null 2>&1; then
+      wget -q https://codeload.github.com/ath1t/Glassy/tar.gz/refs/heads/main -O "$tarball"
+    else
+      echo "Need git, curl or wget to download Glassy." >&2; exit 1
+    fi
+    tar -xzf "$tarball" -C "$tmp"
     if [ -e "$DEST" ] && [ ! -f "$DEST/get.sh" ]; then
       echo "$DEST exists and is not a Glassy checkout. Move it aside or set GLASSY_HOME." >&2
       exit 1
     fi
-    rm -rf "$DEST"
-    git clone --depth 1 -q https://github.com/ath1t/Glassy.git "$DEST"
+    rm -rf "$DEST"; mv "$tmp/Glassy-main" "$DEST"; rm -rf "$tmp"
   fi
-else
-  TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
-  TARBALL="$TMP/glassy.tar.gz"
-  if command -v curl >/dev/null 2>&1; then
-    curl -fsSL https://codeload.github.com/ath1t/Glassy/tar.gz/refs/heads/main -o "$TARBALL"
-  elif command -v wget >/dev/null 2>&1; then
-    wget -q https://codeload.github.com/ath1t/Glassy/tar.gz/refs/heads/main -O "$TARBALL"
-  else
-    echo "Need git, curl or wget to download Glassy." >&2; exit 1
-  fi
-  tar -xzf "$TARBALL" -C "$TMP"
-  if [ -e "$DEST" ] && [ ! -f "$DEST/get.sh" ]; then
-    echo "$DEST exists and is not a Glassy checkout. Move it aside or set GLASSY_HOME." >&2
-    exit 1
-  fi
-  rm -rf "$DEST"; mv "$TMP/Glassy-main" "$DEST"
-fi
+}
+healthy() { # downloaded tree actually contains the extension
+  [ -f "$DEST/$UUID/metadata.json" ] && [ -f "$DEST/$UUID/extension.js" ]
+}
 
-if [ ! -d "$DEST/$UUID" ]; then
-  echo "Download incomplete: $DEST/$UUID missing. Delete $DEST and retry." >&2
+banner
+progress 10 "downloading Glassy"
+download || { fix "download failed, retrying once"; sleep 2; download; }
+if ! healthy; then
+  fix "incomplete download, wiping and re-downloading"
+  rm -rf "$DEST"
+  download
+fi
+if ! healthy; then
+  echo "Download still incomplete after auto-fix. Check your connection and retry." >&2
   exit 1
 fi
 
+# --- install with auto-fix ------------------------------------------------------
 progress 55 "installing extension"
-mkdir -p "$(dirname "$EXT_DEST")"
-rm -rf "$EXT_DEST"
-cp -r "$DEST/$UUID" "$EXT_DEST"
-if command -v glib-compile-schemas >/dev/null 2>&1 && [ -d "$EXT_DEST/schemas" ]; then
-  glib-compile-schemas "$EXT_DEST/schemas" 2>/dev/null || true
-fi
-if [ ! -f "$EXT_DEST/resources.gresource" ] && command -v glib-compile-resources >/dev/null 2>&1; then
-  (cd "$EXT_DEST" && glib-compile-resources resources.gresource.xml 2>/dev/null) || true
+install_ext() {
+  mkdir -p "$(dirname "$EXT_DEST")"
+  rm -rf "$EXT_DEST"
+  cp -r "$DEST/$UUID" "$EXT_DEST"
+  if command -v glib-compile-schemas >/dev/null 2>&1 && [ -d "$EXT_DEST/schemas" ]; then
+    glib-compile-schemas "$EXT_DEST/schemas" 2>/dev/null || true
+  fi
+  if [ ! -f "$EXT_DEST/resources.gresource" ] && command -v glib-compile-resources >/dev/null 2>&1; then
+    (cd "$EXT_DEST" && glib-compile-resources resources.gresource.xml 2>/dev/null) || true
+  fi
+}
+install_ext
+# Verify the installed copy; repair once if anything essential is missing.
+if [ ! -f "$EXT_DEST/metadata.json" ] || [ ! -f "$EXT_DEST/extension.js" ] \
+   || { [ -d "$EXT_DEST/schemas" ] && [ ! -f "$EXT_DEST/schemas/gschemas.compiled" ] \
+        && command -v glib-compile-schemas >/dev/null 2>&1; }; then
+  fix "installed copy incomplete, reinstalling"
+  install_ext
 fi
 
+# --- enable with auto-fix -------------------------------------------------------
 progress 85 "enabling"
 ENABLED=0
 if command -v gnome-extensions >/dev/null 2>&1; then
@@ -126,6 +160,7 @@ if [ "$ENABLED" -eq 0 ] && command -v gsettings >/dev/null 2>&1; then
     *)
       gsettings set org.gnome.shell enabled-extensions "${CURRENT%]}, '$UUID']" && ENABLED=1 || true ;;
   esac
+  [ "$ENABLED" -eq 1 ] && fix "queued extension to enable at next login"
 fi
 progress 100 "done"
 echo "✨ Glassy installed. Tune it in the extension preferences (Effects page)."
