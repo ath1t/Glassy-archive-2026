@@ -7,7 +7,7 @@ set -euo pipefail
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SCHEMA="org.gnome.shell.extensions.$UUID"
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
-MARKER="$HOME/.local/share/glassy/macos-preset-v10-applied"
+MARKER="$HOME/.local/share/glassy/macos-preset-v11-applied"
 [ "${1:-}" = "--force" ] || [ ! -f "$MARKER" ] || exit 0
 command -v gsettings >/dev/null 2>&1 || exit 0
 export GSETTINGS_SCHEMA_DIR="$EXT_DIR/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
@@ -216,6 +216,22 @@ set_key menu-tint-strength 0.50
 gsettings set org.gnome.desktop.interface accent-color 'blue' 2>/dev/null || true
 gsettings set org.gnome.desktop.interface gtk-theme 'Yaru-dark' 2>/dev/null || true
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
+
+# --- Quick Settings like macOS Golden Gate reference ----------------------------
+# Individual warm translucent capsule tiles, white icon circles, no dark slab.
+set_key quick-settings-apply-to 1
+set_key quick-settings-tint-color "'#ffffff'"
+set_key quick-settings-tint-strength 0.18
+set_key quick-settings-toggle-tint-strength 0.22
+set_key quick-settings-toggle-corner-radius 28.0
+set_key quick-settings-blur-radius 14
+set_key quick-settings-brightness 1.05
+set_key quick-settings-saturation 1.3
+set_key quick-settings-glass-expand 0
+set_key panel-menu-tint-color "'#ffffff'"
+set_key panel-menu-tint-strength 0.28
+set_key menu-tint-color "'#ffffff'"
+set_key menu-tint-strength 0.28
 
 mkdir -p "$(dirname "$MARKER")"
 touch "$MARKER"
