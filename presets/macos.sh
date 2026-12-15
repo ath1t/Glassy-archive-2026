@@ -7,7 +7,7 @@ set -euo pipefail
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SCHEMA="org.gnome.shell.extensions.$UUID"
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
-MARKER="$HOME/.local/share/glassy/macos-preset-v16-applied"
+MARKER="$HOME/.local/share/glassy/macos-preset-v17-applied"
 [ "${1:-}" = "--force" ] || [ ! -f "$MARKER" ] || exit 0
 command -v gsettings >/dev/null 2>&1 || exit 0
 export GSETTINGS_SCHEMA_DIR="$EXT_DIR/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"

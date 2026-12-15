@@ -35,17 +35,17 @@ headerbar button.titlebutton:active {
 windowcontrols button.close,
 .titlebar button.titlebutton.close,
 headerbar button.titlebutton.close {
-  background: linear-gradient(180deg, #ff8a80, #ff5f57 55%, #f2483f);
+  background: linear-gradient(180deg, #ff7369, #ff5f57 55%, #e0443e);
 }
 windowcontrols button.minimize,
 .titlebar button.titlebutton.minimize,
 headerbar button.titlebutton.minimize {
-  background: linear-gradient(180deg, #ffd60a, #febc2e 55%, #f5a623);
+  background: linear-gradient(180deg, #ffcf4d, #febc2e 55%, #e8a51c);
 }
 windowcontrols button.maximize,
 .titlebar button.titlebutton.maximize,
 headerbar button.titlebutton.maximize {
-  background: linear-gradient(180deg, #30d158, #28c840 55%, #1faa34);
+  background: linear-gradient(180deg, #35d14f, #28c840 55%, #1d9e33);
 }
 
 /* Inactive window: grey dots, like macOS. */
