@@ -202,6 +202,7 @@ check() { # label actual expected-substring
 if command -v gsettings >/dev/null 2>&1; then
   check "shell theme" "$(gsettings get org.gnome.shell.extensions.user-theme name 2>/dev/null || echo '?')" "''"
   check "gtk theme" "$(gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null || echo '?')" "Yaru"
+  check "icon theme" "$(gsettings get org.gnome.desktop.interface icon-theme 2>/dev/null || echo '?')" "blue"
   check "accent" "$(gsettings get org.gnome.desktop.interface accent-color 2>/dev/null || echo '?')" "blue"
   check "extension enabled" "$(gsettings get org.gnome.shell enabled-extensions 2>/dev/null || echo '?')" "$UUID"
 fi
