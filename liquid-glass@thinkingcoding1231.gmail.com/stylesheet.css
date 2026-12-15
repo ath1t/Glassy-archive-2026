@@ -592,3 +592,6 @@
 .quick-settings StIcon { color: #000000; }
 .quick-settings .icon-button StIcon,
 .quick-settings .quick-settings-system-item StIcon { color: #000000; }
+/* Slimmer icon circle so labels stop truncating */
+.quick-settings .quick-toggle StIcon,
+.quick-settings .quick-menu-toggle StIcon { padding: 6px; icon-size: 18px; }
