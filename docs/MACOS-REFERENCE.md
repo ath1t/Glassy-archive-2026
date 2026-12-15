@@ -43,3 +43,11 @@ Source: https://www.sketch.com/s/57153a31-3379-4737-8ac6-dbfd6525f052
 - Type: SF Pro, Body/Menu 13/16, Headline 13/16 Semibold (Inter used on Linux)
 - Grays: #8E8E93 / #AEAEB2 / #C7C7CC / #D1D1D6 / #E5E5EA / #F2F2F7; accent ~#0A84FF
 - Preset v6 values: menu bar tint 0.03, dock 18px, menus 16px, notifications/OSD 18px, windows 14px, dock icons 44px
+
+## Lock screen
+
+Preset v7: lock shield wallpaper = desktop wallpaper, lock enabled with
+no delay, notifications shown, Blur My Shell lockscreen blur (sigma 30,
+brightness 0.75) when that extension is installed. The GDM login screen
+itself is system-level (gresource) and is not themed user-level; the
+in-session lock shield clock follows the Inter interface font.

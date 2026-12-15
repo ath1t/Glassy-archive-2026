@@ -7,7 +7,7 @@ set -euo pipefail
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SCHEMA="org.gnome.shell.extensions.$UUID"
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
-MARKER="$HOME/.local/share/glassy/macos-preset-v6-applied"
+MARKER="$HOME/.local/share/glassy/macos-preset-v7-applied"
 [ "${1:-}" = "--force" ] || [ ! -f "$MARKER" ] || exit 0
 command -v gsettings >/dev/null 2>&1 || exit 0
 export GSETTINGS_SCHEMA_DIR="$EXT_DIR/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
@@ -143,6 +143,23 @@ set_key application-corner-radius 14.0
 set_key quick-settings-toggle-corner-radius 999.0
 # Adaptive Dark Mode taste.
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
+
+# --- macOS lock screen taste ---------------------------------------------------
+# Lock shield uses the desktop wallpaper, blurred (Blur My Shell if present),
+# Inter clock font via interface font, notifications on lock screen.
+WALL="$(gsettings get org.gnome.desktop.background picture-uri-dark 2>/dev/null || echo '')"
+if [ -n "$WALL" ] && [ "$WALL" != "''" ]; then
+  gsettings set org.gnome.desktop.screensaver picture-uri "$WALL" 2>/dev/null || true
+fi
+gsettings set org.gnome.desktop.screensaver lock-enabled true 2>/dev/null || true
+gsettings set org.gnome.desktop.screensaver lock-delay 0 2>/dev/null || true
+gsettings set org.gnome.desktop.screensaver idle-activation-enabled true 2>/dev/null || true
+gsettings set org.gnome.desktop.notifications show-in-lock-screen true 2>/dev/null || true
+if gsettings list-schemas 2>/dev/null | grep -qx 'org.gnome.shell.extensions.blur-my-shell.lockscreen'; then
+  gsettings set org.gnome.shell.extensions.blur-my-shell.lockscreen blur true 2>/dev/null || true
+  gsettings set org.gnome.shell.extensions.blur-my-shell.lockscreen sigma 30 2>/dev/null || true
+  gsettings set org.gnome.shell.extensions.blur-my-shell.lockscreen brightness 0.75 2>/dev/null || true
+fi
 
 mkdir -p "$(dirname "$MARKER")"
 touch "$MARKER"
