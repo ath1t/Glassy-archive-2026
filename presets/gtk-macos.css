@@ -112,3 +112,31 @@ windowcontrols button.maximize, .titlebar button.titlebutton.maximize, headerbar
 windowcontrols button:backdrop, .titlebar button.titlebutton:backdrop, headerbar button.titlebutton:backdrop {
   background-image: radial-gradient(circle at center, #c7c7cc 0, #c7c7cc 7px, transparent 7.5px);
 }
+
+/* Circle on the glyph image itself (button transparent): image box is
+   square, so border-radius 100% is a true circle. */
+windowcontrols button, .titlebar button.titlebutton, headerbar button.titlebutton {
+  background: none; box-shadow: none; border: none;
+}
+windowcontrols button image, .titlebar button.titlebutton image, headerbar button.titlebutton image {
+  border-radius: 100%;
+  padding: 3px;
+  opacity: 1;
+  color: transparent;
+}
+windowcontrols button.close image, .titlebar button.titlebutton.close image, headerbar button.titlebutton.close image {
+  background-image: linear-gradient(180deg, #ff7369, #ff5f57 55%, #e0443e);
+}
+windowcontrols button.minimize image, .titlebar button.titlebutton.minimize image, headerbar button.titlebutton.minimize image {
+  background-image: linear-gradient(180deg, #ffcf4d, #febc2e 55%, #e8a51c);
+}
+windowcontrols button.maximize image, .titlebar button.titlebutton.maximize image, headerbar button.titlebutton.maximize image {
+  background-image: linear-gradient(180deg, #35d14f, #28c840 55%, #1d9e33);
+}
+windowcontrols button:backdrop image, .titlebar button.titlebutton:backdrop image, headerbar button.titlebutton:backdrop image {
+  background-image: none;
+  background-color: #c7c7cc;
+}
+windowcontrols button:hover image, .titlebar button.titlebutton:hover image, headerbar button.titlebutton:hover image {
+  color: rgba(0, 0, 0, 0.55);
+}
