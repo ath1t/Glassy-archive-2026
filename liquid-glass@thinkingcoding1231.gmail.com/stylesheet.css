@@ -587,3 +587,8 @@
 .quick-settings .quick-toggle .quick-toggle-subtitle,
 .quick-settings .quick-menu-toggle .quick-toggle-subtitle { color: rgba(0, 0, 0, 0.65); }
 .quick-settings StLabel { color: #000000; }
+
+/* All Quick Settings icons black */
+.quick-settings StIcon { color: #000000; }
+.quick-settings .icon-button StIcon,
+.quick-settings .quick-settings-system-item StIcon { color: #000000; }
