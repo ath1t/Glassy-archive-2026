@@ -29,3 +29,17 @@ for Apple platforms; Glassy does not bundle or redistribute them. Values
 above are original approximations of the design language, tuned in the
 extension preferences. GNOME cannot replicate macOS app-level features
 (Siri actions, Safari tabs, permission sheets) — only the glass surfaces.
+
+## Apple macOS 27 UI Kit (Sketch) specs copied
+
+Source: https://www.sketch.com/s/57153a31-3379-4737-8ac6-dbfd6525f052
+(public viewer; dimensions/hex/type exact, radii visual estimates)
+
+- Menu bar: transparent, white semibold text on wallpaper, 24pt menu hit areas
+- Menus: detached glass dropdown, ~14-16pt radius, 24pt items, blue inset selection pill
+- Dock: floating glass strip ~16-20pt radius, 36x47 icon cells, dot indicators, separator before Trash
+- Windows: ~12-16pt corners, traffic lights 14pt circles, glass capsule toolbar controls 28-32pt
+- Notifications: 344x80 banners, ~16-20pt radius
+- Type: SF Pro, Body/Menu 13/16, Headline 13/16 Semibold (Inter used on Linux)
+- Grays: #8E8E93 / #AEAEB2 / #C7C7CC / #D1D1D6 / #E5E5EA / #F2F2F7; accent ~#0A84FF
+- Preset v6 values: menu bar tint 0.03, dock 18px, menus 16px, notifications/OSD 18px, windows 14px, dock icons 44px
