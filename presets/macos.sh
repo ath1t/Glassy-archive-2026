@@ -7,7 +7,7 @@ set -euo pipefail
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SCHEMA="org.gnome.shell.extensions.$UUID"
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
-MARKER="$HOME/.local/share/glassy/macos-preset-v8-applied"
+MARKER="$HOME/.local/share/glassy/macos-preset-v9-applied"
 [ "${1:-}" = "--force" ] || [ ! -f "$MARKER" ] || exit 0
 command -v gsettings >/dev/null 2>&1 || exit 0
 export GSETTINGS_SCHEMA_DIR="$EXT_DIR/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
@@ -176,6 +176,27 @@ if [ -f "$CSS_SRC" ]; then
     cp "$CSS_SRC" "$CSS_DEST"
   done
 fi
+
+# --- system menu bars (Quick Settings / panel menus) macOS style ----------------
+# Control Center = individual glass tiles, not one slab.
+set_key quick-settings-apply-to 1
+set_key quick-settings-toggle-tint-strength 0.45
+set_key quick-settings-toggle-corner-radius 999.0
+set_key quick-settings-y-offset 6
+set_key quick-settings-x-offset 0
+set_key quick-settings-enable-adaptive-text-color true
+# Panel menus detached below bar with small gap, hairline outline.
+set_key menu-y-offset 6
+set_key panel-menu-y-offset 6
+set_key panel-menu-x-offset 0
+set_key menu-outline-enabled true
+set_key menu-outline-width 1.0
+set_key panel-menu-outline-enabled true
+set_key panel-menu-outline-width 1.0
+set_key quick-settings-outline-enabled true
+set_key quick-settings-outline-width 1.0
+set_key enable-panel-menu-animation true
+set_key panel-menu-grow-from-button true
 
 mkdir -p "$(dirname "$MARKER")"
 touch "$MARKER"
