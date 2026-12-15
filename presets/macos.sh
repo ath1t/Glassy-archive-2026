@@ -7,7 +7,7 @@ set -euo pipefail
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SCHEMA="org.gnome.shell.extensions.$UUID"
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
-MARKER="$HOME/.local/share/glassy/macos-preset-v14-applied"
+MARKER="$HOME/.local/share/glassy/macos-preset-v15-applied"
 [ "${1:-}" = "--force" ] || [ ! -f "$MARKER" ] || exit 0
 command -v gsettings >/dev/null 2>&1 || exit 0
 export GSETTINGS_SCHEMA_DIR="$EXT_DIR/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
@@ -250,6 +250,16 @@ set_key panel-menu-outline-enabled false
 # Toggle base-color strength 0: kills inherited green accent in QS tiles.
 set_key quick-settings-toggle-tint-strength 0.0
 set_key quick-settings-saturation 1.1
+
+# Green outline/slider = Yaru accent variant; use blue variant when present.
+if [ -d /usr/share/themes/Yaru-blue-dark ]; then
+  gsettings set org.gnome.desktop.interface gtk-theme 'Yaru-blue-dark' 2>/dev/null || true
+fi
+set_key quick-settings-outline-enabled true
+set_key quick-settings-outline-color "'#ffffff'"
+set_key quick-settings-outline-width 1.0
+set_key menu-outline-color "'#ffffff'"
+set_key panel-menu-outline-color "'#ffffff'"
 
 mkdir -p "$(dirname "$MARKER")"
 touch "$MARKER"
