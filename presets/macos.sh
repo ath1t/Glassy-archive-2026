@@ -7,7 +7,7 @@ set -euo pipefail
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SCHEMA="org.gnome.shell.extensions.$UUID"
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
-MARKER="$HOME/.local/share/glassy/macos-preset-v27-applied"
+MARKER="$HOME/.local/share/glassy/macos-preset-v28-applied"
 [ "${1:-}" = "--force" ] || [ ! -f "$MARKER" ] || exit 0
 command -v gsettings >/dev/null 2>&1 || exit 0
 export GSETTINGS_SCHEMA_DIR="$EXT_DIR/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
@@ -321,6 +321,13 @@ set_key quick-settings-tint-strength 0.12
 set_key quick-settings-blur-radius 14
 set_key menu-tint-color "'#ffffff'"
 set_key panel-menu-tint-color "'#ffffff'"
+
+# Kyant SDF refraction tuning (docs/KYANT-REFRACTION.md).
+set_key glass-displacement-scale 2.0
+set_key glass-profile-shape-n 2.0
+set_key glass-lens-inward 0.5
+set_key glass-chroma-strength 0.3
+set_key glass-edge-smoothing 1.0
 
 mkdir -p "$(dirname "$MARKER")"
 touch "$MARKER"
