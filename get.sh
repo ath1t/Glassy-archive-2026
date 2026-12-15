@@ -162,6 +162,33 @@ if [ "$ENABLED" -eq 0 ] && command -v gsettings >/dev/null 2>&1; then
   esac
   [ "$ENABLED" -eq 1 ] && fix "queued extension to enable at next login"
 fi
+# Auto-fix: leftover mint-green theme from old Glassy theme era.
+if command -v gsettings >/dev/null 2>&1; then
+  SHELL_THEME="$(gsettings get org.gnome.shell.extensions.user-theme name 2>/dev/null || echo "''")"
+  GTK_THEME="$(gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null || echo "''")"
+  ACCENT="$(gsettings get org.gnome.desktop.interface accent-color 2>/dev/null || echo "''")"
+  case "$SHELL_THEME" in *Glassy*|*glassy*)
+    fix "old Glassy mint Shell theme still selected, resetting (log out/in to apply)"
+    gsettings set org.gnome.shell.extensions.user-theme name '' 2>/dev/null || true ;;
+  esac
+  case "$GTK_THEME" in *sage*|*viridian*|*Glassy*|*glassy*|*green*)
+    fix "green GTK theme ($GTK_THEME), resetting to Yaru-dark"
+    gsettings set org.gnome.desktop.interface gtk-theme 'Yaru-dark' 2>/dev/null || true ;;
+  esac
+  if [ "$ACCENT" != "'blue'" ]; then
+    fix "accent color $ACCENT, resetting to system blue"
+    gsettings set org.gnome.desktop.interface accent-color 'blue' 2>/dev/null || true
+  fi
+  # Stale libadwaita mint override in gtk.css (pre-traffic-lights era).
+  for css in "$HOME/.config/gtk-4.0/gtk.css" "$HOME/.config/gtk-3.0/gtk.css"; do
+    if [ -f "$css" ] && grep -q 'glassy-theme-v1' "$css"; then
+      fix "stale mint libadwaita override in $css, replacing with traffic lights"
+      cp "$css" "$css.glassy-backup" 2>/dev/null || true
+      cp "$DEST/presets/gtk-macos.css" "$css" 2>/dev/null || true
+    fi
+  done
+fi
+
 # macOS preset defaults (once; GLASSY_PRESET=none skips).
 if [ "${GLASSY_PRESET:-macos}" = "macos" ] && [ -f "$DEST/presets/macos.sh" ]; then
   bash "$DEST/presets/macos.sh" || true
