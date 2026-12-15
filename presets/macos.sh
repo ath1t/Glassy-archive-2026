@@ -7,7 +7,7 @@ set -euo pipefail
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SCHEMA="org.gnome.shell.extensions.$UUID"
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
-MARKER="$HOME/.local/share/glassy/macos-preset-v29-applied"
+MARKER="$HOME/.local/share/glassy/macos-preset-v30-applied"
 [ "${1:-}" = "--force" ] || [ ! -f "$MARKER" ] || exit 0
 command -v gsettings >/dev/null 2>&1 || exit 0
 export GSETTINGS_SCHEMA_DIR="$EXT_DIR/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
@@ -328,6 +328,15 @@ set_key glass-profile-shape-n 2.0
 set_key glass-lens-inward 0.5
 set_key glass-chroma-strength 0.3
 set_key glass-edge-smoothing 1.0
+
+# Liquid Glass Studio model (MIT): superellipse corners, Fresnel rim,
+# glare angle, dark-edge AO.
+set_key glass-corner-smoothing 0.6
+set_key glass-rim-directional-power 2.0
+set_key glass-rim-power 2.0
+set_key glass-light-angle-deg 135
+set_key glass-ao-intensity 0.25
+set_key glass-max-z 1.2
 
 mkdir -p "$(dirname "$MARKER")"
 touch "$MARKER"
