@@ -7,7 +7,7 @@ set -euo pipefail
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SCHEMA="org.gnome.shell.extensions.$UUID"
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
-MARKER="$HOME/.local/share/glassy/macos-preset-v34-applied"
+MARKER="$HOME/.local/share/glassy/macos-preset-v35-applied"
 [ "${1:-}" = "--force" ] || [ ! -f "$MARKER" ] || exit 0
 command -v gsettings >/dev/null 2>&1 || exit 0
 export GSETTINGS_SCHEMA_DIR="$EXT_DIR/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
@@ -376,6 +376,13 @@ set_key menu-spring-stiffness 160
 set_key menu-spring-damping 28
 set_key panel-menu-spring-stiffness 160
 set_key panel-menu-spring-damping 28
+
+# Grow animation causes flicker/truncation on this hardware: off.
+# Toggle press animation stays.
+set_key quick-settings-grow-from-button false
+set_key enable-quick-settings-animation false
+set_key panel-menu-grow-from-button false
+set_key menu-grow-from-button false
 
 mkdir -p "$(dirname "$MARKER")"
 touch "$MARKER"
