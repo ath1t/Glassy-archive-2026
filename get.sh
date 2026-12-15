@@ -91,9 +91,9 @@ download() {
     local tmp tarball
     tmp="$(mktemp -d)"; tarball="$tmp/glassy.tar.gz"
     if command -v curl >/dev/null 2>&1; then
-      curl -fsSL https://codeload.github.com/ath1t/Glassy/tar.gz/refs/heads/main -o "$tarball"
+      curl -fsSL https://codeload.github.com/ath1t/Glassy/tar.gz/refs/tags/v2.1.0 -o "$tarball"
     elif command -v wget >/dev/null 2>&1; then
-      wget -q https://codeload.github.com/ath1t/Glassy/tar.gz/refs/heads/main -O "$tarball"
+      wget -q https://codeload.github.com/ath1t/Glassy/tar.gz/refs/tags/v2.1.0 -O "$tarball"
     else
       echo "Need git, curl or wget to download Glassy." >&2; exit 1
     fi
@@ -102,7 +102,7 @@ download() {
       echo "$DEST exists and is not a Glassy checkout. Move it aside or set GLASSY_HOME." >&2
       exit 1
     fi
-    rm -rf "$DEST"; mv "$tmp/Glassy-main" "$DEST"; rm -rf "$tmp"
+    rm -rf "$DEST"; mv "$tmp/Glassy-2.1.0" "$DEST"; rm -rf "$tmp"
   fi
 }
 healthy() { # downloaded tree actually contains the extension
