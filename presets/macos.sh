@@ -7,7 +7,7 @@ set -euo pipefail
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SCHEMA="org.gnome.shell.extensions.$UUID"
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
-MARKER="$HOME/.local/share/glassy/macos-preset-v31-applied"
+MARKER="$HOME/.local/share/glassy/macos-preset-v32-applied"
 [ "${1:-}" = "--force" ] || [ ! -f "$MARKER" ] || exit 0
 command -v gsettings >/dev/null 2>&1 || exit 0
 export GSETTINGS_SCHEMA_DIR="$EXT_DIR/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
@@ -350,6 +350,21 @@ set_key enable-panel-menu-animation true
 set_key panel-menu-grow-from-button true
 set_key enable-menu-animation true
 set_key menu-grow-from-button true
+
+# macOS spring feel everywhere.
+for k in menu panel-menu; do
+  set_key $k-spring-stiffness 200
+  set_key $k-spring-damping 24
+  set_key $k-spring-mass 1.0
+  set_key $k-animation-interval-ms 16
+done
+set_key launcher-spring-response 0.45
+set_key launcher-spring-damping-fraction 0.8
+set_key top-bar-menus-grow true
+set_key top-bar-notifications-grow true
+set_key top-bar-osd-grow true
+set_key dock-menus-grow true
+gsettings set org.gnome.desktop.interface enable-animations true 2>/dev/null || true
 
 mkdir -p "$(dirname "$MARKER")"
 touch "$MARKER"
