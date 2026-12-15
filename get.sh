@@ -162,6 +162,10 @@ if [ "$ENABLED" -eq 0 ] && command -v gsettings >/dev/null 2>&1; then
   esac
   [ "$ENABLED" -eq 1 ] && fix "queued extension to enable at next login"
 fi
+# macOS preset defaults (once; GLASSY_PRESET=none skips).
+if [ "${GLASSY_PRESET:-macos}" = "macos" ] && [ -f "$DEST/presets/macos.sh" ]; then
+  bash "$DEST/presets/macos.sh" || true
+fi
 progress 100 "done"
 echo "✨ Glassy installed. Tune it in the extension preferences (Effects page)."
 echo "First install on Wayland needs a log out/in before the Shell loads it."

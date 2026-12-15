@@ -24,5 +24,8 @@ fi
 if command -v gnome-extensions >/dev/null 2>&1; then
   gnome-extensions enable "$UUID" 2>/dev/null || true
 fi
+if [ "${GLASSY_PRESET:-macos}" = "macos" ]; then
+  bash "$(dirname "$0")/presets/macos.sh" || true
+fi
 echo "✨ Glassy installed. Log out/in on Wayland if it does not appear."
 echo "Undo: bash uninstall.sh"
