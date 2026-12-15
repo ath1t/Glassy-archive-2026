@@ -1,0 +1,62 @@
+/* Glassy macOS traffic lights (from Apple macOS 27 UI Kit: 14pt circles).
+   Installed by presets/macos.sh to ~/.config/gtk-4.0/gtk.css and
+   ~/.config/gtk-3.0/gtk.css. Original CSS, no Apple assets. */
+
+/* Window control buttons: 14px glossy circles, glyph on hover only. */
+windowcontrols button,
+.titlebar button.titlebutton,
+headerbar button.titlebutton {
+  min-width: 14px;
+  min-height: 14px;
+  padding: 0;
+  margin: 0 4px;
+  border: none;
+  border-radius: 999px;
+  color: transparent;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.18),
+    0 1px 2px rgba(0, 0, 0, 0.25);
+}
+windowcontrols button:hover,
+.titlebar button.titlebutton:hover,
+headerbar button.titlebutton:hover {
+  color: rgba(0, 0, 0, 0.55);
+}
+windowcontrols button:active,
+.titlebar button.titlebutton:active,
+headerbar button.titlebutton:active {
+  filter: brightness(0.85);
+}
+
+/* Close: red. Minimize: yellow. Maximize: green. */
+windowcontrols button.close,
+.titlebar button.titlebutton.close,
+headerbar button.titlebutton.close {
+  background: linear-gradient(180deg, #ff8a80, #ff5f57 55%, #f2483f);
+}
+windowcontrols button.minimize,
+.titlebar button.titlebutton.minimize,
+headerbar button.titlebutton.minimize {
+  background: linear-gradient(180deg, #ffd60a, #febc2e 55%, #f5a623);
+}
+windowcontrols button.maximize,
+.titlebar button.titlebutton.maximize,
+headerbar button.titlebutton.maximize {
+  background: linear-gradient(180deg, #30d158, #28c840 55%, #1faa34);
+}
+
+/* Inactive window: grey dots, like macOS. */
+window:backdrop windowcontrols button,
+window:backdrop .titlebar button.titlebutton,
+window:backdrop headerbar button.titlebutton {
+  background: #c7c7cc;
+  color: transparent;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+/* Rounded window corners to match the kit (~14px). */
+window.csd,
+window.solid-csd {
+  border-radius: 14px;
+}

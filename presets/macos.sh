@@ -7,7 +7,7 @@ set -euo pipefail
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SCHEMA="org.gnome.shell.extensions.$UUID"
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
-MARKER="$HOME/.local/share/glassy/macos-preset-v7-applied"
+MARKER="$HOME/.local/share/glassy/macos-preset-v8-applied"
 [ "${1:-}" = "--force" ] || [ ! -f "$MARKER" ] || exit 0
 command -v gsettings >/dev/null 2>&1 || exit 0
 export GSETTINGS_SCHEMA_DIR="$EXT_DIR/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
@@ -159,6 +159,22 @@ if gsettings list-schemas 2>/dev/null | grep -qx 'org.gnome.shell.extensions.blu
   gsettings set org.gnome.shell.extensions.blur-my-shell.lockscreen blur true 2>/dev/null || true
   gsettings set org.gnome.shell.extensions.blur-my-shell.lockscreen sigma 30 2>/dev/null || true
   gsettings set org.gnome.shell.extensions.blur-my-shell.lockscreen brightness 0.75 2>/dev/null || true
+fi
+
+# --- traffic-light window controls ---------------------------------------------
+# Install GTK override CSS (14px glossy red/yellow/green, glyph on hover,
+# grey on inactive). Existing user CSS is backed up once, never overwritten
+# silently: our file carries a marker comment.
+CSS_SRC="$(cd "$(dirname "$0")" && pwd)/gtk-macos.css"
+if [ -f "$CSS_SRC" ]; then
+  for gtk in gtk-4.0 gtk-3.0; do
+    CSS_DEST="$HOME/.config/$gtk/gtk.css"
+    mkdir -p "$(dirname "$CSS_DEST")"
+    if [ -f "$CSS_DEST" ] && ! grep -q 'Glassy macOS traffic lights' "$CSS_DEST"; then
+      cp "$CSS_DEST" "$CSS_DEST.glassy-backup"
+    fi
+    cp "$CSS_SRC" "$CSS_DEST"
+  done
 fi
 
 mkdir -p "$(dirname "$MARKER")"
