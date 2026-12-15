@@ -16,3 +16,8 @@ liquid-glass@thinkingcoding1231.gmail.com/*.shell-extension.zip
 liquid-glass@thinkingcoding1231.gmail.com/.ua/
 logs/
 tools/icon-sheet/out/
+
+# Glassy additions
+.idea/
+liquid-glass@thinkingcoding1231.gmail.com/resources.gresource
+liquid-glass@thinkingcoding1231.gmail.com/schemas/gschemas.compiled

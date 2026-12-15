@@ -47,6 +47,15 @@ if [ "${GLASSY_GET_DRY_RUN:-0}" = "1" ]; then
   exit 0
 fi
 
+# GNOME Shell 46-51 only (metadata.json shell-version).
+if command -v gnome-shell >/dev/null 2>&1; then
+  SHELL_MAJOR="$(gnome-shell --version 2>/dev/null | grep -oE '[0-9]+' | head -1 || true)"
+  if [ -n "$SHELL_MAJOR" ] && { [ "$SHELL_MAJOR" -lt 46 ] || [ "$SHELL_MAJOR" -gt 51 ]; }; then
+    echo "Glassy needs GNOME Shell 46-51; found $SHELL_MAJOR. Aborting." >&2
+    exit 1
+  fi
+fi
+
 banner
 progress 10 "downloading Glassy"
 mkdir -p "$(dirname "$DEST")"
@@ -54,6 +63,11 @@ if command -v git >/dev/null 2>&1; then
   if [ -d "$DEST/.git" ]; then
     git -C "$DEST" pull --ff-only -q || true
   else
+    # Never delete a directory that is not ours.
+    if [ -e "$DEST" ] && [ ! -f "$DEST/get.sh" ]; then
+      echo "$DEST exists and is not a Glassy checkout. Move it aside or set GLASSY_HOME." >&2
+      exit 1
+    fi
     rm -rf "$DEST"
     git clone --depth 1 -q https://github.com/ath1t/Glassy.git "$DEST"
   fi
@@ -62,10 +76,16 @@ else
   TARBALL="$TMP/glassy.tar.gz"
   if command -v curl >/dev/null 2>&1; then
     curl -fsSL https://codeload.github.com/ath1t/Glassy/tar.gz/refs/heads/main -o "$TARBALL"
-  else
+  elif command -v wget >/dev/null 2>&1; then
     wget -q https://codeload.github.com/ath1t/Glassy/tar.gz/refs/heads/main -O "$TARBALL"
+  else
+    echo "Need git, curl or wget to download Glassy." >&2; exit 1
   fi
   tar -xzf "$TARBALL" -C "$TMP"
+  if [ -e "$DEST" ] && [ ! -f "$DEST/get.sh" ]; then
+    echo "$DEST exists and is not a Glassy checkout. Move it aside or set GLASSY_HOME." >&2
+    exit 1
+  fi
   rm -rf "$DEST"; mv "$TMP/Glassy-main" "$DEST"
 fi
 
@@ -81,11 +101,22 @@ if [ ! -f "$EXT_DEST/resources.gresource" ] && command -v glib-compile-resources
 fi
 
 progress 85 "enabling"
+ENABLED=0
 if command -v gnome-extensions >/dev/null 2>&1; then
-  gnome-extensions enable "$UUID" 2>/dev/null \
-    || echo "Could not enable yet - log out/in, then: gnome-extensions enable $UUID"
+  gnome-extensions enable "$UUID" 2>/dev/null && ENABLED=1 || true
+fi
+if [ "$ENABLED" -eq 0 ] && command -v gsettings >/dev/null 2>&1; then
+  # Queue it in enabled-extensions so it turns on at next login.
+  CURRENT="$(gsettings get org.gnome.shell enabled-extensions 2>/dev/null || echo '[]')"
+  case "$CURRENT" in
+    *"$UUID"*) ENABLED=1 ;;
+    "@as []"|"[]")
+      gsettings set org.gnome.shell enabled-extensions "['$UUID']" && ENABLED=1 || true ;;
+    *)
+      gsettings set org.gnome.shell enabled-extensions "${CURRENT%]}, '$UUID']" && ENABLED=1 || true ;;
+  esac
 fi
 progress 100 "done"
-echo "✨ Glassy is on. Tune it in the extension preferences (Effects page)."
-echo "If it does not appear, log out and back in (Wayland)."
+echo "✨ Glassy installed. Tune it in the extension preferences (Effects page)."
+echo "First install on Wayland needs a log out/in before the Shell loads it."
 echo "Undo: bash $DEST/uninstall.sh"

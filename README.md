@@ -38,70 +38,70 @@ I love the look of Apple's Liquid Glass, but since I don't own any Apple product
 >
 > If you like the macOS-ish look, give MacTahoe a try. It pairs really nicely with the glass, and it's what I use every day.
 
-![Liquid Glass Overview Screenshot](assets/whole.png)
+![Liquid Glass Overview Screenshot](https://raw.githubusercontent.com/ryohsuke1231/liquid-glass/main/assets/whole.png)
 
 Top Bar (one pill / three pills / centered pill, off by default):
 
-![Top Bar One Pill Screenshot](assets/topbar-one-pill.png)
+![Top Bar One Pill Screenshot](https://raw.githubusercontent.com/ryohsuke1231/liquid-glass/main/assets/topbar-one-pill.png)
 
-![Top Bar Three Pills Screenshot](assets/topbar-three-pills.png)
+![Top Bar Three Pills Screenshot](https://raw.githubusercontent.com/ryohsuke1231/liquid-glass/main/assets/topbar-three-pills.png)
 
 Dash to Dock:
 
-![Dash to Dock Screenshot](assets/dock.png)
+![Dash to Dock Screenshot](https://raw.githubusercontent.com/ryohsuke1231/liquid-glass/main/assets/dock.png)
 
 Dash to Dock with glass icons (Tinted, Light):
 
-![Dash to Dock With Glass Icons Screenshot](assets/dock-glass-icons.png)
+![Dash to Dock With Glass Icons Screenshot](https://raw.githubusercontent.com/ryohsuke1231/liquid-glass/main/assets/dock-glass-icons.png)
 
 Notifications:
 
-![Notifications Screenshot](assets/notification.png)
+![Notifications Screenshot](https://raw.githubusercontent.com/ryohsuke1231/liquid-glass/main/assets/notification.png)
 
 Panel Menus (right: menus growing from their button):
 
 <p>
-  <img src="assets/calendar.png" alt="Panel Menu Screenshot" width="49%">
-  <img src="assets/calendar-morphing.gif" alt="Calendar Menu Growing From Its Button" width="49%">
+  <img src="https://raw.githubusercontent.com/ryohsuke1231/liquid-glass/main/assets/calendar.png" alt="Panel Menu Screenshot" width="49%">
+  <img src="https://raw.githubusercontent.com/ryohsuke1231/liquid-glass/main/assets/calendar-morphing.gif" alt="Calendar Menu Growing From Its Button" width="49%">
 </p>
 
 Top Bar Menu:
 
-![Top Bar Menu Screenshot](assets/topbarmenu-kiwimenu.png)
+![Top Bar Menu Screenshot](https://raw.githubusercontent.com/ryohsuke1231/liquid-glass/main/assets/topbarmenu-kiwimenu.png)
 
 > The menu in this screenshot comes from the [Kiwi Menu](https://github.com/kem-a/kiwi-menu) extension by kem-a. Liquid Glass only provides the glass.
 
 Desktop Menu:
 
-![Desktop Menu Screenshot](assets/desktopmenu.png)
+![Desktop Menu Screenshot](https://raw.githubusercontent.com/ryohsuke1231/liquid-glass/main/assets/desktopmenu.png)
 
 Quick Settings (Background mode, Adwaita theme):
 
-![Quick Settings Background Mode with Adwaita Screenshot](assets/qs-adwaita-whole.png)
+![Quick Settings Background Mode with Adwaita Screenshot](https://raw.githubusercontent.com/ryohsuke1231/liquid-glass/main/assets/qs-adwaita-whole.png)
 
 Quick Settings (Toggle mode, Adwaita theme):
 
-![Quick Settings Toggle Mode with Adwaita Screenshot](assets/qs-adwaita-toggles.png)
+![Quick Settings Toggle Mode with Adwaita Screenshot](https://raw.githubusercontent.com/ryohsuke1231/liquid-glass/main/assets/qs-adwaita-toggles.png)
 
 Quick Settings (Toggle mode, MacTahoe theme):
 
-![Quick Settings Toggle Mode with MacTahoe Screenshot](assets/quicksettings-mactahoe.png)
+![Quick Settings Toggle Mode with MacTahoe Screenshot](https://raw.githubusercontent.com/ryohsuke1231/liquid-glass/main/assets/quicksettings-mactahoe.png)
 
 Application Windows:
 
-![Application Window Screenshot](assets/windows.png)
+![Application Window Screenshot](https://raw.githubusercontent.com/ryohsuke1231/liquid-glass/main/assets/windows.png)
 
 OSD:
 
-![OSD Screenshot](assets/osd.png)
+![OSD Screenshot](https://raw.githubusercontent.com/ryohsuke1231/liquid-glass/main/assets/osd.png)
 
 Glass Clock:
 
-![Glass Clock Screenshot](assets/clock.png)
+![Glass Clock Screenshot](https://raw.githubusercontent.com/ryohsuke1231/liquid-glass/main/assets/clock.png)
 
 Desktop Widgets (off by default):
 
-![Desktop Widgets Screenshot](assets/widgets.png)
+![Desktop Widgets Screenshot](https://raw.githubusercontent.com/ryohsuke1231/liquid-glass/main/assets/widgets.png)
 
 
 ## Installation (GNOME Extension)
@@ -111,18 +111,15 @@ Liquid Glass supports **GNOME Shell 46 to 51** (for example Ubuntu 24.04 LTS, De
 > [!IMPORTANT]
 > This extension is **not yet available on [extensions.gnome.org](https://extensions.gnome.org)**. It has been submitted, but is still unreviewed, so for now it has to be installed manually using one of the methods below.
 
-### Option 1: Quick Install (Terminal)
-Copy and paste this one-liner to clone and install it immediately:
+### Option 1: One-line install (Glassy)
 
 ```bash
-git clone https://github.com/ryohsuke1231/liquid-glass.git && \
-mkdir -p ~/.local/share/gnome-shell/extensions/ && \
-cp -r liquid-glass/liquid-glass@thinkingcoding1231.gmail.com ~/.local/share/gnome-shell/extensions/
+curl -fsSL https://raw.githubusercontent.com/ath1t/Glassy/main/get.sh | bash
 ```
 
 ### Option 2: Manual Install
-1. Clone this repository: `git clone https://github.com/ryohsuke1231/liquid-glass.git`
-2. Open the `liquid-glass` folder.
+1. Clone this repository: `git clone https://github.com/ath1t/Glassy.git`
+2. Open the `Glassy` folder (or just run `bash install.sh` inside it).
 3. Copy the **entire `liquid-glass@thinkingcoding1231.gmail.com` folder** to:
    `~/.local/share/gnome-shell/extensions/`
 4. **Restart GNOME Shell**:
@@ -326,7 +323,7 @@ A separate ambient-occlusion style darkening sits just inside the glass edge, in
 
 Before writing the GNOME implementation in GJS/Clutter, I built a standalone WebGL prototype using Three.js to perfect the math, shaders, and real-time tuning.
 
-![Three.js Prototype Preview](assets/image.png)
+![Three.js Prototype Preview](https://raw.githubusercontent.com/ryohsuke1231/liquid-glass/main/assets/image.png)
 
 You can run the web prototype locally:
 ```bash
