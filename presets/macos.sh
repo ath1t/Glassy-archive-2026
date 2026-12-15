@@ -7,7 +7,7 @@ set -euo pipefail
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SCHEMA="org.gnome.shell.extensions.$UUID"
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
-MARKER="$HOME/.local/share/glassy/macos-preset-v12-applied"
+MARKER="$HOME/.local/share/glassy/macos-preset-v13-applied"
 [ "${1:-}" = "--force" ] || [ ! -f "$MARKER" ] || exit 0
 command -v gsettings >/dev/null 2>&1 || exit 0
 export GSETTINGS_SCHEMA_DIR="$EXT_DIR/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
@@ -246,6 +246,10 @@ set_key blur-my-shell-popup-blur false
 set_key quick-settings-outline-enabled false
 set_key menu-outline-enabled false
 set_key panel-menu-outline-enabled false
+
+# Toggle base-color strength 0: kills inherited green accent in QS tiles.
+set_key quick-settings-toggle-tint-strength 0.0
+set_key quick-settings-saturation 1.1
 
 mkdir -p "$(dirname "$MARKER")"
 touch "$MARKER"
