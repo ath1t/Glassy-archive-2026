@@ -543,3 +543,16 @@
     font-size: 11pt;
     padding: 24px;
 }
+
+/* Glassy: kill inherited accent border/slider in Quick Settings */
+.quick-settings .quick-toggle,
+.quick-settings .quick-toggle:checked,
+.quick-settings .quick-menu-toggle .quick-toggle,
+.quick-settings .quick-menu-toggle .quick-toggle:checked {
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: none;
+}
+.quick-settings .slider {
+    -barlevel-active-background-color: #0a84ff;
+    -barlevel-background-color: rgba(255, 255, 255, 0.25);
+}
