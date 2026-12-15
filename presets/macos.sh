@@ -7,7 +7,7 @@ set -euo pipefail
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SCHEMA="org.gnome.shell.extensions.$UUID"
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
-MARKER="$HOME/.local/share/glassy/macos-preset-applied"
+MARKER="$HOME/.local/share/glassy/macos-preset-v2-applied"
 [ "${1:-}" = "--force" ] || [ ! -f "$MARKER" ] || exit 0
 command -v gsettings >/dev/null 2>&1 || exit 0
 export GSETTINGS_SCHEMA_DIR="$EXT_DIR/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
@@ -71,6 +71,34 @@ set_key osd-blur-radius 10
 set_key glass-specular-intensity 0.35
 set_key shadow-intensity 0.12
 set_key shadow-radius 40.0
+
+# --- system chrome to match macOS ---------------------------------------------
+# Traffic-light side: close/minimize/maximize on the left.
+gsettings set org.gnome.desktop.wm.preferences button-layout 'close,minimize,maximize:' 2>/dev/null || true
+# SF Pro closest free match if Inter is installed.
+if fc-list 2>/dev/null | grep -qi '^Inter'; then
+  gsettings set org.gnome.desktop.interface font-name 'Inter 11' 2>/dev/null || true
+  gsettings set org.gnome.desktop.interface document-font-name 'Inter 11' 2>/dev/null || true
+fi
+# Dock behaviour: floating, autohide off, minimize-on-click, dots.
+if gsettings list-schemas 2>/dev/null | grep -qx 'org.gnome.shell.extensions.dash-to-dock'; then
+  D=org.gnome.shell.extensions.dash-to-dock
+  gsettings set $D dock-position 'BOTTOM' 2>/dev/null || true
+  gsettings set $D extend-height false 2>/dev/null || true
+  gsettings set $D dock-fixed false 2>/dev/null || true
+  gsettings set $D intellihide true 2>/dev/null || true
+  gsettings set $D transparency-mode 'FIXED' 2>/dev/null || true
+  gsettings set $D background-opacity 0.35 2>/dev/null || true
+  gsettings set $D dash-max-icon-size 52 2>/dev/null || true
+  gsettings set $D running-indicator-style 'DOTS' 2>/dev/null || true
+  gsettings set $D click-action 'MINIMIZE' 2>/dev/null || true
+  gsettings set $D show-trash true 2>/dev/null || true
+fi
+# Tighter menu-bar padding like macOS.
+set_key top-bar-padding-top 2
+set_key top-bar-padding-bottom 2
+set_key top-bar-padding-left 10
+set_key top-bar-padding-right 10
 
 mkdir -p "$(dirname "$MARKER")"
 touch "$MARKER"
