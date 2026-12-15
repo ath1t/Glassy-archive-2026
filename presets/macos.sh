@@ -7,7 +7,7 @@ set -euo pipefail
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SCHEMA="org.gnome.shell.extensions.$UUID"
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
-MARKER="$HOME/.local/share/glassy/macos-preset-v24-applied"
+MARKER="$HOME/.local/share/glassy/macos-preset-v25-applied"
 [ "${1:-}" = "--force" ] || [ ! -f "$MARKER" ] || exit 0
 command -v gsettings >/dev/null 2>&1 || exit 0
 export GSETTINGS_SCHEMA_DIR="$EXT_DIR/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
@@ -293,6 +293,18 @@ set_key glass-rim-intensity 0.4
 set_key glass-sheen-intensity 0.25
 set_key glass-chroma-strength 0.15
 set_key glass-displacement-scale 1.0
+
+# Clear glass: minimal tint/blur, edge refraction carries the effect.
+set_key quick-settings-tint-strength 0.06
+set_key quick-settings-blur-radius 6
+set_key glass-specular-intensity 0.5
+set_key glass-rim-intensity 0.6
+set_key glass-sheen-intensity 0.15
+set_key glass-displacement-scale 1.6
+set_key glass-chroma-strength 0.25
+set_key menu-tint-strength 0.10
+set_key panel-menu-tint-strength 0.10
+set_key top-bar-tint-strength 0.02
 
 mkdir -p "$(dirname "$MARKER")"
 touch "$MARKER"
