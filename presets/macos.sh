@@ -7,7 +7,7 @@ set -euo pipefail
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SCHEMA="org.gnome.shell.extensions.$UUID"
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
-MARKER="$HOME/.local/share/glassy/macos-preset-v30-applied"
+MARKER="$HOME/.local/share/glassy/macos-preset-v31-applied"
 [ "${1:-}" = "--force" ] || [ ! -f "$MARKER" ] || exit 0
 command -v gsettings >/dev/null 2>&1 || exit 0
 export GSETTINGS_SCHEMA_DIR="$EXT_DIR/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
@@ -337,6 +337,19 @@ set_key glass-rim-power 2.0
 set_key glass-light-angle-deg 135
 set_key glass-ao-intensity 0.25
 set_key glass-max-z 1.2
+
+# Quick Settings spring animations (macOS Control Center feel).
+set_key enable-quick-settings-animation true
+set_key quick-settings-grow-from-button true
+set_key quick-settings-toggle-animation true
+set_key quick-settings-spring-stiffness 180
+set_key quick-settings-spring-damping 22
+set_key quick-settings-spring-mass 1.0
+set_key quick-settings-animation-interval-ms 16
+set_key enable-panel-menu-animation true
+set_key panel-menu-grow-from-button true
+set_key enable-menu-animation true
+set_key menu-grow-from-button true
 
 mkdir -p "$(dirname "$MARKER")"
 touch "$MARKER"
