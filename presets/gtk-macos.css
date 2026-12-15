@@ -7,9 +7,11 @@ windowcontrols button,
 .titlebar button.titlebutton,
 headerbar button.titlebutton {
   min-width: 14px;
+  max-width: 14px;
   min-height: 14px;
+  max-height: 14px;
   padding: 0;
-  margin: 0 4px;
+  margin: 6px 4px;
   border: none;
   border-radius: 999px;
   color: transparent;
@@ -59,4 +61,17 @@ window:backdrop headerbar button.titlebutton {
 window.csd,
 window.solid-csd {
   border-radius: 14px;
+}
+
+/* Glyph image hidden until hover, so buttons stay perfect circles. */
+windowcontrols button image,
+.titlebar button.titlebutton image,
+headerbar button.titlebutton image {
+  opacity: 0;
+  -gtk-icon-size: 10px;
+}
+windowcontrols button:hover image,
+.titlebar button.titlebutton:hover image,
+headerbar button.titlebutton:hover image {
+  opacity: 0.55;
 }
