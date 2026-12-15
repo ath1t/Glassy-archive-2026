@@ -9,6 +9,16 @@
 # compiled schemas/resources, extension not enabled).
 # Undo: bash ~/.local/share/glassy/repo/uninstall.sh
 set -euo pipefail
+# Modular install: --only dock,quick-settings / --skip system / --list
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --only) GLASSY_ONLY="$2"; shift 2 ;;
+    --skip) GLASSY_SKIP="$2"; shift 2 ;;
+    --list) echo "dock menubar quick-settings menus notifications traffic-lights lockscreen clock material system"; exit 0 ;;
+    *) echo "unknown option: $1" >&2; exit 1 ;;
+  esac
+done
+export GLASSY_ONLY="${GLASSY_ONLY:-}" GLASSY_SKIP="${GLASSY_SKIP:-}"
 
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 DEST="${GLASSY_HOME:-$HOME/.local/share/glassy/repo}"
@@ -91,9 +101,9 @@ download() {
     local tmp tarball
     tmp="$(mktemp -d)"; tarball="$tmp/glassy.tar.gz"
     if command -v curl >/dev/null 2>&1; then
-      curl -fsSL https://codeload.github.com/ath1t/Glassy/tar.gz/refs/tags/v2.1.0 -o "$tarball"
+      curl -fsSL https://codeload.github.com/ath1t/Glassy/tar.gz/refs/heads/main -o "$tarball"
     elif command -v wget >/dev/null 2>&1; then
-      wget -q https://codeload.github.com/ath1t/Glassy/tar.gz/refs/tags/v2.1.0 -O "$tarball"
+      wget -q https://codeload.github.com/ath1t/Glassy/tar.gz/refs/heads/main -O "$tarball"
     else
       echo "Need git, curl or wget to download Glassy." >&2; exit 1
     fi
@@ -102,7 +112,7 @@ download() {
       echo "$DEST exists and is not a Glassy checkout. Move it aside or set GLASSY_HOME." >&2
       exit 1
     fi
-    rm -rf "$DEST"; mv "$tmp/Glassy-2.1.0" "$DEST"; rm -rf "$tmp"
+    rm -rf "$DEST"; mv "$tmp/Glassy-main" "$DEST"; rm -rf "$tmp"
   fi
 }
 healthy() { # downloaded tree actually contains the extension
@@ -190,7 +200,9 @@ if command -v gsettings >/dev/null 2>&1; then
 fi
 
 # macOS preset defaults (once; GLASSY_PRESET=none skips).
-if [ "${GLASSY_PRESET:-macos}" = "macos" ] && [ -f "$DEST/presets/macos.sh" ]; then
+if [ -n "${GLASSY_ONLY:-}" ]; then
+  bash "$DEST/presets/components.sh" "$GLASSY_ONLY" || true
+elif [ "${GLASSY_PRESET:-macos}" = "macos" ] && [ -f "$DEST/presets/macos.sh" ]; then
   bash "$DEST/presets/macos.sh" || true
 fi
 progress 100 "done"

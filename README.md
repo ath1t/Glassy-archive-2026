@@ -38,6 +38,26 @@ git clone https://github.com/ath1t/Glassy.git
 cd Glassy && bash install.sh
 ```
 
+## Modular installation
+
+Install only the parts you want:
+
+```bash
+# Dock only
+curl -fsSL https://raw.githubusercontent.com/ath1t/Glassy/main/get.sh | bash -s -- --only dock
+
+# Quick Settings + traffic lights
+curl -fsSL https://raw.githubusercontent.com/ath1t/Glassy/main/get.sh | bash -s -- --only quick-settings,traffic-lights
+
+# List components
+curl -fsSL https://raw.githubusercontent.com/ath1t/Glassy/main/get.sh | bash -s -- --list
+```
+
+Components: `dock`, `menubar`, `quick-settings`, `menus`,
+`notifications`, `traffic-lights`, `lockscreen`, `clock`, `material`,
+`system`. Without `--only`, the full macOS preset applies.
+`GLASSY_ONLY=dock` works as an environment variable too.
+
 ## Features
 
 | Area | What you get |

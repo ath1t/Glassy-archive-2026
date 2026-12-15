@@ -2,6 +2,16 @@
 # Glassy local installer: run from a clone of ath1t/Glassy.
 # For the one-line install see get.sh.
 set -euo pipefail
+# Modular install: --only dock,quick-settings / --skip system / --list
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --only) GLASSY_ONLY="$2"; shift 2 ;;
+    --skip) GLASSY_SKIP="$2"; shift 2 ;;
+    --list) echo "dock menubar quick-settings menus notifications traffic-lights lockscreen clock material system"; exit 0 ;;
+    *) echo "unknown option: $1" >&2; exit 1 ;;
+  esac
+done
+export GLASSY_ONLY="${GLASSY_ONLY:-}" GLASSY_SKIP="${GLASSY_SKIP:-}"
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SRC="$(cd "$(dirname "$0")" && pwd)/$UUID"
 EXT_DEST="$HOME/.local/share/gnome-shell/extensions/$UUID"
@@ -24,7 +34,9 @@ fi
 if command -v gnome-extensions >/dev/null 2>&1; then
   gnome-extensions enable "$UUID" 2>/dev/null || true
 fi
-if [ "${GLASSY_PRESET:-macos}" = "macos" ]; then
+if [ -n "${GLASSY_ONLY:-}" ]; then
+  bash "$(dirname "$0")/presets/components.sh" "$GLASSY_ONLY" || true
+elif [ "${GLASSY_PRESET:-macos}" = "macos" ]; then
   bash "$(dirname "$0")/presets/macos.sh" || true
 fi
 echo "✨ Glassy installed. Log out/in on Wayland if it does not appear."
