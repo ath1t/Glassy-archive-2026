@@ -13,7 +13,7 @@ headerbar button.titlebutton {
   padding: 0;
   margin: 6px 4px;
   border: none;
-  border-radius: 999px;
+  border-radius: 50%;
   color: transparent;
   box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, 0.55),
@@ -74,4 +74,20 @@ windowcontrols button:hover image,
 .titlebar button.titlebutton:hover image,
 headerbar button.titlebutton:hover image {
   opacity: 0.55;
+}
+
+/* Force perfect circles: no content may stretch the button. */
+windowcontrols button,
+.titlebar button.titlebutton,
+headerbar button.titlebutton {
+  min-width: 14px; max-width: 14px;
+  min-height: 14px; max-height: 14px;
+  padding: 0; border-width: 0;
+}
+windowcontrols button image,
+.titlebar button.titlebutton image,
+headerbar button.titlebutton image {
+  min-width: 0; min-height: 0;
+  margin: 0; padding: 0;
+  -gtk-icon-size: 8px;
 }
