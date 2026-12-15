@@ -7,7 +7,7 @@ set -euo pipefail
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SCHEMA="org.gnome.shell.extensions.$UUID"
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
-MARKER="$HOME/.local/share/glassy/macos-preset-v11-applied"
+MARKER="$HOME/.local/share/glassy/macos-preset-v12-applied"
 [ "${1:-}" = "--force" ] || [ ! -f "$MARKER" ] || exit 0
 command -v gsettings >/dev/null 2>&1 || exit 0
 export GSETTINGS_SCHEMA_DIR="$EXT_DIR/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
@@ -232,6 +232,20 @@ set_key panel-menu-tint-color "'#ffffff'"
 set_key panel-menu-tint-strength 0.28
 set_key menu-tint-color "'#ffffff'"
 set_key menu-tint-strength 0.28
+
+# --- kill leftover mint-green theme + double slab (screenshot fix) -------------
+# Old Glassy mint Shell/GTK theme was still selected, tinting toggles green.
+if gsettings list-schemas 2>/dev/null | grep -qx 'org.gnome.shell.extensions.user-theme'; then
+  gsettings set org.gnome.shell.extensions.user-theme name '' 2>/dev/null || true
+fi
+gsettings set org.gnome.desktop.interface gtk-theme 'Yaru-dark' 2>/dev/null || true
+gsettings set org.gnome.desktop.interface accent-color 'blue' 2>/dev/null || true
+# Blur My Shell popup slab behind tiles = square double background. Off.
+set_key enable-blur-my-shell false
+set_key blur-my-shell-popup-blur false
+set_key quick-settings-outline-enabled false
+set_key menu-outline-enabled false
+set_key panel-menu-outline-enabled false
 
 mkdir -p "$(dirname "$MARKER")"
 touch "$MARKER"
