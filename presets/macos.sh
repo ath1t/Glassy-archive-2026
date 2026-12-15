@@ -7,7 +7,7 @@ set -euo pipefail
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SCHEMA="org.gnome.shell.extensions.$UUID"
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
-MARKER="$HOME/.local/share/glassy/macos-preset-v3-applied"
+MARKER="$HOME/.local/share/glassy/macos-preset-v4-applied"
 [ "${1:-}" = "--force" ] || [ ! -f "$MARKER" ] || exit 0
 command -v gsettings >/dev/null 2>&1 || exit 0
 export GSETTINGS_SCHEMA_DIR="$EXT_DIR/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
@@ -125,6 +125,24 @@ done
 # Glass clock + launcher on, like macOS desktop widgets/Spotlight.
 set_key enable-glass-clock true
 set_key enable-launcher true
+
+# --- macOS 27.3 reference (MacVince video) ------------------------------------
+# Live Activities in the menu bar: notifications/OSD morph out of the top bar.
+set_key top-bar-notifications-grow true
+set_key top-bar-osd-grow true
+set_key top-bar-menus-grow true
+# Dark floating glass cards (Live Activity / notification style).
+set_key notification-tint-color "'#1c1c1e'"
+set_key notification-tint-strength 0.45
+set_key notification-corner-radius 24.0
+set_key osd-tint-color "'#1c1c1e'"
+set_key osd-tint-strength 0.40
+set_key osd-corner-radius 24.0
+# Heavily rounded windows/sidebars, pill controls.
+set_key application-corner-radius 24.0
+set_key quick-settings-toggle-corner-radius 999.0
+# Adaptive Dark Mode taste.
+gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
 
 mkdir -p "$(dirname "$MARKER")"
 touch "$MARKER"
