@@ -7,7 +7,7 @@ set -euo pipefail
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SCHEMA="org.gnome.shell.extensions.$UUID"
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
-MARKER="$HOME/.local/share/glassy/macos-preset-v2-applied"
+MARKER="$HOME/.local/share/glassy/macos-preset-v3-applied"
 [ "${1:-}" = "--force" ] || [ ! -f "$MARKER" ] || exit 0
 command -v gsettings >/dev/null 2>&1 || exit 0
 export GSETTINGS_SCHEMA_DIR="$EXT_DIR/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
@@ -99,6 +99,32 @@ set_key top-bar-padding-top 2
 set_key top-bar-padding-bottom 2
 set_key top-bar-padding-left 10
 set_key top-bar-padding-right 10
+
+# --- full macOS taste ----------------------------------------------------------
+# System blue accent, battery %, 12-hour menu-bar clock.
+gsettings set org.gnome.desktop.interface accent-color 'blue' 2>/dev/null || true
+gsettings set org.gnome.desktop.interface show-battery-percentage true 2>/dev/null || true
+gsettings set org.gnome.desktop.interface clock-format '12h' 2>/dev/null || true
+gsettings set org.gnome.desktop.interface clock-show-weekday true 2>/dev/null || true
+gsettings set org.gnome.desktop.interface clock-show-date true 2>/dev/null || true
+# Natural scrolling + tap-to-click, macOS trackpad defaults.
+gsettings set org.gnome.desktop.peripherals.touchpad natural-scroll true 2>/dev/null || true
+gsettings set org.gnome.desktop.peripherals.touchpad tap-to-click true 2>/dev/null || true
+# Papirus icons if installed (closest clean mac-like set), matched to scheme.
+SCHEME="$(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null || echo '')"
+for dir in "$HOME/.local/share/icons" "$HOME/.icons" /usr/share/icons; do
+  if [ -d "$dir/Papirus-Dark" ] || [ -d "$dir/Papirus" ]; then
+    if [ "$SCHEME" = "'prefer-dark'" ] && [ -d "$dir/Papirus-Dark" ]; then
+      gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark' 2>/dev/null || true
+    elif [ -d "$dir/Papirus-Light" ]; then
+      gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Light' 2>/dev/null || true
+    fi
+    break
+  fi
+done
+# Glass clock + launcher on, like macOS desktop widgets/Spotlight.
+set_key enable-glass-clock true
+set_key enable-launcher true
 
 mkdir -p "$(dirname "$MARKER")"
 touch "$MARKER"
