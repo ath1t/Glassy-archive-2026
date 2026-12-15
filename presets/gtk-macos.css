@@ -91,3 +91,24 @@ headerbar button.titlebutton image {
   margin: 0; padding: 0;
   -gtk-icon-size: 8px;
 }
+
+/* Perfect circles via radial-gradient: GTK ignores max-height, so the
+   button box may stretch but the painted circle never does. */
+windowcontrols button.close, .titlebar button.titlebutton.close, headerbar button.titlebutton.close {
+  background-color: transparent;
+  background-image: radial-gradient(circle at center, #ff7369 0, #ff5f57 6px, #e0443e 7px, transparent 7.5px);
+  box-shadow: none; border: none;
+}
+windowcontrols button.minimize, .titlebar button.titlebutton.minimize, headerbar button.titlebutton.minimize {
+  background-color: transparent;
+  background-image: radial-gradient(circle at center, #ffcf4d 0, #febc2e 6px, #e8a51c 7px, transparent 7.5px);
+  box-shadow: none; border: none;
+}
+windowcontrols button.maximize, .titlebar button.titlebutton.maximize, headerbar button.titlebutton.maximize {
+  background-color: transparent;
+  background-image: radial-gradient(circle at center, #35d14f 0, #28c840 6px, #1d9e33 7px, transparent 7.5px);
+  box-shadow: none; border: none;
+}
+windowcontrols button:backdrop, .titlebar button.titlebutton:backdrop, headerbar button.titlebutton:backdrop {
+  background-image: radial-gradient(circle at center, #c7c7cc 0, #c7c7cc 7px, transparent 7.5px);
+}
