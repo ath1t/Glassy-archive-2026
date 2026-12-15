@@ -194,6 +194,19 @@ if [ "${GLASSY_PRESET:-macos}" = "macos" ] && [ -f "$DEST/presets/macos.sh" ]; t
   bash "$DEST/presets/macos.sh" || true
 fi
 progress 100 "done"
+# Auto-fix check: verify the fixes actually stuck.
+echo "--- Glassy check ---"
+check() { # label actual expected-substring
+  case "$2" in *"$3"*) echo "✓ $1: $2" ;; *) echo "✗ $1: $2 (expected $3) - log out/in, then re-run" ;; esac
+}
+if command -v gsettings >/dev/null 2>&1; then
+  check "shell theme" "$(gsettings get org.gnome.shell.extensions.user-theme name 2>/dev/null || echo '?')" "''"
+  check "gtk theme" "$(gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null || echo '?')" "Yaru"
+  check "accent" "$(gsettings get org.gnome.desktop.interface accent-color 2>/dev/null || echo '?')" "blue"
+  check "extension enabled" "$(gsettings get org.gnome.shell enabled-extensions 2>/dev/null || echo '?')" "$UUID"
+fi
+[ -f "$EXT_DEST/metadata.json" ] && echo "✓ extension installed: $EXT_DEST" || echo "✗ extension missing"
+ls "$HOME/.local/share/glassy/"*preset* >/dev/null 2>&1 && echo "✓ macOS preset applied" || echo "✗ preset not applied"
 echo "✨ Glassy installed. Tune it in the extension preferences (Effects page)."
 echo "First install on Wayland needs a log out/in before the Shell loads it."
 echo "Undo: bash $DEST/uninstall.sh"
