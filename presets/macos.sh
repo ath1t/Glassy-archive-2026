@@ -7,7 +7,7 @@ set -euo pipefail
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SCHEMA="org.gnome.shell.extensions.$UUID"
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
-MARKER="$HOME/.local/share/glassy/macos-preset-v25-applied"
+MARKER="$HOME/.local/share/glassy/macos-preset-v26-applied"
 [ "${1:-}" = "--force" ] || [ ! -f "$MARKER" ] || exit 0
 command -v gsettings >/dev/null 2>&1 || exit 0
 export GSETTINGS_SCHEMA_DIR="$EXT_DIR/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
@@ -305,6 +305,14 @@ set_key glass-chroma-strength 0.25
 set_key menu-tint-strength 0.10
 set_key panel-menu-tint-strength 0.10
 set_key top-bar-tint-strength 0.02
+
+# Golden Gate warm taupe glass.
+set_key quick-settings-tint-color "'#c9b299'"
+set_key quick-settings-tint-strength 0.20
+set_key quick-settings-blur-radius 10
+set_key quick-settings-toggle-corner-radius 28.0
+set_key quick-settings-outline-color "'#ffffff'"
+set_key quick-settings-outline-width 1.0
 
 mkdir -p "$(dirname "$MARKER")"
 touch "$MARKER"
