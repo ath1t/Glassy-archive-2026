@@ -61,7 +61,13 @@ progress 10 "downloading Glassy"
 mkdir -p "$(dirname "$DEST")"
 if command -v git >/dev/null 2>&1; then
   if [ -d "$DEST/.git" ]; then
-    git -C "$DEST" pull --ff-only -q || true
+    # Hard-sync to upstream main: survives history rewrites / repo
+    # replacement, where pull --ff-only fails on diverging branches.
+    if ! { git -C "$DEST" fetch -q --depth 1 origin main \
+           && git -C "$DEST" reset -q --hard FETCH_HEAD; }; then
+      rm -rf "$DEST"
+      git clone --depth 1 -q https://github.com/ath1t/Glassy.git "$DEST"
+    fi
   else
     # Never delete a directory that is not ours.
     if [ -e "$DEST" ] && [ ! -f "$DEST/get.sh" ]; then
@@ -87,6 +93,11 @@ else
     exit 1
   fi
   rm -rf "$DEST"; mv "$TMP/Glassy-main" "$DEST"
+fi
+
+if [ ! -d "$DEST/$UUID" ]; then
+  echo "Download incomplete: $DEST/$UUID missing. Delete $DEST and retry." >&2
+  exit 1
 fi
 
 progress 55 "installing extension"
