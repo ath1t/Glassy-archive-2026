@@ -11,8 +11,8 @@ Design references used for the Glassy macOS preset (`presets/macos.sh`):
 | macOS reference | Glassy implementation |
 |---|---|
 | Menu bar, translucent, Live Activities pill | Top bar one-pill, attached to edge, notifications/OSD/menus grow out of it |
-| Dock, floating frosted slab | Dock glass, 28px radius, 8px margin, dots, minimize-on-click |
-| Menus/popovers, ~16px radius, specular edge | Menu/panel-menu glass 16px, blur 10, specular intensity 0.35 |
+| Dock, floating frosted slab | Dock glass, 26px radius, 8px margin, dots, minimize-on-click |
+| Menus/popovers, 22-28px radius, specular edge | Menu/panel-menu glass 24px, blur 10, specular intensity 0.35 |
 | Control Center grouped tiles, capsule toggles | Quick Settings 24px tiles, 999px toggle radius |
 | Notification banners, dark glass cards | Notification/OSD dark tint `#1c1c1e`, 24px radius |
 | Traffic lights, left | `button-layout 'close,minimize,maximize:'` |
@@ -20,7 +20,7 @@ Design references used for the Glassy macOS preset (`presets/macos.sh`):
 | SF Symbols | Papirus icon theme if installed (SF Symbols licence is Apple-platform only) |
 | System blue accent | GNOME `accent-color 'blue'` |
 | Adaptive Dark Mode | Dark color scheme |
-| Heavily rounded windows | Application corner radius 24px |
+| Window corners standardized 20pt (macOS 27); Dock/CC/notifications 26pt | Application 20px; Dock/Quick Settings/notifications/OSD 26px |
 
 ## Limits
 

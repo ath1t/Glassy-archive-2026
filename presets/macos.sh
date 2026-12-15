@@ -7,7 +7,7 @@ set -euo pipefail
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SCHEMA="org.gnome.shell.extensions.$UUID"
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
-MARKER="$HOME/.local/share/glassy/macos-preset-v4-applied"
+MARKER="$HOME/.local/share/glassy/macos-preset-v5-applied"
 [ "${1:-}" = "--force" ] || [ ! -f "$MARKER" ] || exit 0
 command -v gsettings >/dev/null 2>&1 || exit 0
 export GSETTINGS_SCHEMA_DIR="$EXT_DIR/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
@@ -21,7 +21,7 @@ set_key top-bar-margin-top 0
 set_key top-bar-margin-left 8
 set_key top-bar-margin-right 8
 set_key top-bar-corner-radius 18.0
-set_key top-bar-tint-strength 0.10
+set_key top-bar-tint-strength 0.06
 set_key top-bar-blur-radius 8
 set_key top-bar-saturation 1.4
 set_key top-bar-enable-adaptive-text-color true
@@ -30,19 +30,19 @@ set_key top-bar-menus-grow true
 # Dock: floating frosted slab, large radius, light tint (macOS Dock).
 set_key enable-dock-glass true
 set_key dock-margin-bottom 8
-set_key dock-corner-radius 28.0
+set_key dock-corner-radius 26.0
 set_key dock-tint-strength 0.12
 set_key dock-blur-radius 8
 set_key dock-saturation 1.4
 
 # Menus/popovers: 16px radius, brighter tint, grow from button.
 set_key enable-menu-glass true
-set_key menu-corner-radius 16.0
+set_key menu-corner-radius 24.0
 set_key menu-tint-strength 0.28
 set_key menu-blur-radius 10
 set_key menu-saturation 1.4
 set_key menu-grow-from-button true
-set_key panel-menu-corner-radius 16.0
+set_key panel-menu-corner-radius 24.0
 set_key panel-menu-tint-strength 0.32
 set_key panel-menu-blur-radius 10
 set_key enable-desktop-menu-glass true
@@ -51,7 +51,7 @@ set_key desktop-menu-blur-radius 10
 
 # Control Center (Quick Settings): grouped tiles, capsule toggles.
 set_key enable-quick-settings-glass true
-set_key quick-settings-corner-radius 24.0
+set_key quick-settings-corner-radius 26.0
 set_key quick-settings-tint-strength 0.30
 set_key quick-settings-blur-radius 10
 set_key quick-settings-toggle-corner-radius 999.0
@@ -134,12 +134,12 @@ set_key top-bar-menus-grow true
 # Dark floating glass cards (Live Activity / notification style).
 set_key notification-tint-color "'#1c1c1e'"
 set_key notification-tint-strength 0.45
-set_key notification-corner-radius 24.0
+set_key notification-corner-radius 26.0
 set_key osd-tint-color "'#1c1c1e'"
 set_key osd-tint-strength 0.40
-set_key osd-corner-radius 24.0
+set_key osd-corner-radius 26.0
 # Heavily rounded windows/sidebars, pill controls.
-set_key application-corner-radius 24.0
+set_key application-corner-radius 20.0
 set_key quick-settings-toggle-corner-radius 999.0
 # Adaptive Dark Mode taste.
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
