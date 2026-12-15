@@ -580,3 +580,10 @@
 .quick-settings .quick-toggle .quick-toggle-subtitle {
     color: rgba(255, 255, 255, 0.75);
 }
+
+/* Quick Settings text always black */
+.quick-settings .quick-toggle .quick-toggle-title,
+.quick-settings .quick-menu-toggle .quick-toggle-title { color: #000000; }
+.quick-settings .quick-toggle .quick-toggle-subtitle,
+.quick-settings .quick-menu-toggle .quick-toggle-subtitle { color: rgba(0, 0, 0, 0.65); }
+.quick-settings StLabel { color: #000000; }

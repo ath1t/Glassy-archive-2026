@@ -7,7 +7,7 @@ set -euo pipefail
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SCHEMA="org.gnome.shell.extensions.$UUID"
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
-MARKER="$HOME/.local/share/glassy/macos-preset-v32-applied"
+MARKER="$HOME/.local/share/glassy/macos-preset-v33-applied"
 [ "${1:-}" = "--force" ] || [ ! -f "$MARKER" ] || exit 0
 command -v gsettings >/dev/null 2>&1 || exit 0
 export GSETTINGS_SCHEMA_DIR="$EXT_DIR/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
@@ -365,6 +365,8 @@ set_key top-bar-notifications-grow true
 set_key top-bar-osd-grow true
 set_key dock-menus-grow true
 gsettings set org.gnome.desktop.interface enable-animations true 2>/dev/null || true
+
+set_key quick-settings-adaptive-text false
 
 mkdir -p "$(dirname "$MARKER")"
 touch "$MARKER"
