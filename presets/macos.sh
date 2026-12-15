@@ -7,7 +7,7 @@ set -euo pipefail
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SCHEMA="org.gnome.shell.extensions.$UUID"
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
-MARKER="$HOME/.local/share/glassy/macos-preset-v9-applied"
+MARKER="$HOME/.local/share/glassy/macos-preset-v10-applied"
 [ "${1:-}" = "--force" ] || [ ! -f "$MARKER" ] || exit 0
 command -v gsettings >/dev/null 2>&1 || exit 0
 export GSETTINGS_SCHEMA_DIR="$EXT_DIR/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
@@ -197,6 +197,25 @@ set_key quick-settings-outline-enabled true
 set_key quick-settings-outline-width 1.0
 set_key enable-panel-menu-animation true
 set_key panel-menu-grow-from-button true
+
+# --- Quick Settings fix from screenshot: no overlapping transparent tiles -------
+# Whole-menu dark glass slab (macOS Control Center panel), readable text,
+# system blue accent (kills leftover mint/green), sane toggle radius.
+set_key quick-settings-apply-to 0
+set_key quick-settings-tint-color "'#1c1c1e'"
+set_key quick-settings-tint-strength 0.55
+set_key quick-settings-blur-radius 12
+set_key quick-settings-corner-radius 26.0
+set_key quick-settings-toggle-corner-radius 18.0
+set_key quick-settings-toggle-tint-strength 0.35
+set_key quick-settings-brightness 0.92
+set_key panel-menu-tint-color "'#1c1c1e'"
+set_key panel-menu-tint-strength 0.50
+set_key menu-tint-color "'#1c1c1e'"
+set_key menu-tint-strength 0.50
+gsettings set org.gnome.desktop.interface accent-color 'blue' 2>/dev/null || true
+gsettings set org.gnome.desktop.interface gtk-theme 'Yaru-dark' 2>/dev/null || true
+gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
 
 mkdir -p "$(dirname "$MARKER")"
 touch "$MARKER"
