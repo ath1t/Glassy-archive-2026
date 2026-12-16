@@ -13,6 +13,7 @@ rm -rf "$DEST"; mkdir -p "$DEST"
 [ -f "$DEST/metadata.json" ] || { echo "install failed: metadata.json missing in $DEST" >&2; exit 1; }
 [ -d "$DEST/schemas" ] && command -v glib-compile-schemas >/dev/null 2>&1 && glib-compile-schemas "$DEST/schemas" 2>/dev/null || true
 command -v gnome-extensions >/dev/null 2>&1 && gnome-extensions disable ubuntu-dock@ubuntu.com 2>/dev/null || true
+command -v gnome-extensions >/dev/null 2>&1 && gnome-extensions disable liquid-glass@thinkingcoding1231.gmail.com 2>/dev/null || true
 command -v gnome-extensions >/dev/null 2>&1 && gnome-extensions enable "$UUID" 2>/dev/null || true
 # Queue in enabled-extensions for Wayland first load.
 python3 - "$UUID" <<'PY' 2>/dev/null || true
@@ -20,7 +21,7 @@ import ast, subprocess, sys
 cur = subprocess.check_output(['gsettings','get','org.gnome.shell','enabled-extensions'], text=True).strip()
 try: lst = ast.literal_eval(cur.replace('@as ',''))
 except Exception: lst = []
-lst = [x for x in lst if x != 'ubuntu-dock@ubuntu.com']
+lst = [x for x in lst if x not in ('ubuntu-dock@ubuntu.com','liquid-glass@thinkingcoding1231.gmail.com')]
 if sys.argv[1] not in lst: lst.append(sys.argv[1])
 subprocess.run(['gsettings','set','org.gnome.shell','enabled-extensions',str(lst)])
 PY
