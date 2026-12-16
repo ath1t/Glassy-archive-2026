@@ -114,6 +114,8 @@ fi
 EXT_DEST="$HOME/.local/share/gnome-shell/extensions/$UUID"
 REPO_URL="https://github.com/ath1t/Glassy.git"
 REF="${GLASSY_REF:-main}"  # pin a release: GLASSY_REF=v2.2.0
+# --only dock alone also means Dash to Dock only, no Liquid Glass.
+[ "$GLASSY_ONLY" = "dock" ] && GLASSY_DOCK_STANDALONE=1
 if [ "${GLASSY_DOCK_STANDALONE:-0}" = "1" ] && [ "${GLASSY_GET_DRY_RUN:-0}" != "0" ]; then echo "[dry-run] would install Dash to Dock only"; exit 0; fi
 if [ "${GLASSY_DOCK_STANDALONE:-0}" = "1" ]; then
   if [ -f "$DEST/presets/dock-standalone.sh" ]; then bash "$DEST/presets/dock-standalone.sh"
