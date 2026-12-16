@@ -113,7 +113,7 @@ comp_lockscreen() {
   gsettings set org.gnome.desktop.notifications show-in-lock-screen true 2>/dev/null || true
 }
 comp_clock() {
-  set_key enable-glass-clock true
+  set_key enable-glass-clock false
   set_key enable-launcher true
   set_key launcher-spring-response 0.45
   set_key launcher-spring-damping-fraction 0.8

@@ -106,7 +106,7 @@ fi
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 DEST="${GLASSY_HOME:-$HOME/.local/share/glassy/repo}"
 DEST="$(python3 -c 'import os,sys; print(os.path.realpath(sys.argv[1]))' "$DEST" 2>/dev/null || echo "$DEST")"
-case "$DEST" in "$HOME"|"/"|"$HOME/.config"|"$HOME/.local"|"$HOME/.local/share") echo "refusing unsafe GLASSY_HOME: $DEST" >&2; exit 1 ;; esac
+case "$DEST" in "$HOME"|"/"|"$HOME/.config"|"$HOME/.local"|"$HOME/.local/share"|"$HOME/Documents"|"$HOME/Downloads"|"$HOME/Desktop") echo "refusing unsafe GLASSY_HOME: $DEST" >&2; exit 1 ;; esac
 if [ -d "$DEST/.git" ] && command -v git >/dev/null 2>&1; then
   origin="$(git -C "$DEST" remote get-url origin 2>/dev/null || echo '')"
   case "$origin" in *ath1t/Glassy*) ;; *) echo "refusing: $DEST is not an ath1t/Glassy checkout ($origin)" >&2; exit 1 ;; esac
@@ -114,6 +114,7 @@ fi
 EXT_DEST="$HOME/.local/share/gnome-shell/extensions/$UUID"
 REPO_URL="https://github.com/ath1t/Glassy.git"
 REF="${GLASSY_REF:-main}"  # pin a release: GLASSY_REF=v2.2.0
+if [ "${GLASSY_DOCK_STANDALONE:-0}" = "1" ] && [ "${GLASSY_GET_DRY_RUN:-0}" != "0" ]; then echo "[dry-run] would install Dash to Dock only"; exit 0; fi
 if [ "${GLASSY_DOCK_STANDALONE:-0}" = "1" ]; then
   if [ -f "$DEST/presets/dock-standalone.sh" ]; then bash "$DEST/presets/dock-standalone.sh"
   else curl -fsSL "https://raw.githubusercontent.com/ath1t/Glassy/$REF/presets/dock-standalone.sh" | bash; fi

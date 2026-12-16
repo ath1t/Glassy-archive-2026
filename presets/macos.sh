@@ -123,7 +123,7 @@ for dir in "$HOME/.local/share/icons" "$HOME/.icons" /usr/share/icons; do
   fi
 done
 # Glass clock + launcher on, like macOS desktop widgets/Spotlight.
-set_key enable-glass-clock true
+set_key enable-glass-clock false
 set_key enable-launcher true
 
 # --- macOS 27.3 reference (MacVince video) ------------------------------------

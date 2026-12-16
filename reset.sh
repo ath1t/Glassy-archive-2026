@@ -8,14 +8,15 @@ echo "=== GNOME Theme Reset (dconf) ==="
 
 # Back up dconf database first.
 if [ -f ~/.config/dconf/user ]; then
-  cp ~/.config/dconf/user ~/.config/dconf/user.glassy-backup
-  echo "Backed up ~/.config/dconf/user -> ~/.config/dconf/user.glassy-backup"
+  cp ~/.config/dconf/user ~/.config/dconf/user.glassy-backup.$(date +%Y%m%d%H%M%S)
+  echo "Backed up ~/.config/dconf/user (timestamped)"
 fi
 
 # Reset all org/gnome/ keys.
 dconf reset -f /org/gnome/
 
 # Remove custom GTK overrides.
+for css in ~/.config/gtk-3.0/gtk.css ~/.config/gtk-4.0/gtk.css; do [ -f "$css" ] && cp "$css" "$css.reset-backup.$(date +%Y%m%d%H%M%S)"; done
 rm -f ~/.config/gtk-3.0/gtk.css
 rm -f ~/.config/gtk-3.0/gtk-dark.css
 rm -f ~/.config/gtk-4.0/gtk.css
