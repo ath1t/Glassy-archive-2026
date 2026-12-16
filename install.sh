@@ -9,6 +9,9 @@ while [ $# -gt 0 ]; do
     --skip) [ $# -ge 2 ] && [ -n "$2" ] || { echo "--skip needs a component list" >&2; exit 1; }; GLASSY_SKIP="$2"; GLASSY_SKIP_SET=1; shift 2 ;;
     --list) echo "dock menubar quick-settings menus notifications traffic-lights lockscreen clock material system"; exit 0 ;;
     --reset) GLASSY_RESET=1; shift ;;
+    --dock-only|--dock-standalone) GLASSY_ONLY=dock; GLASSY_ONLY_SET=1; shift ;;
+    --dash-to-panel) GLASSY_EXT="dash-to-panel@jderose9.github.com 1160"; shift ;;
+    --simple-taskbar) GLASSY_EXT="simple-taskbar@thiagoabeling 10448"; shift ;;
     *) echo "unknown option: $1" >&2; exit 1 ;;
   esac
 done
@@ -69,6 +72,9 @@ if [ "${GLASSY_RESET:-0}" = "1" ]; then
   bash "$(dirname "$0")/reset.sh" || true
   exit 0
 fi
+HERE="$(cd "$(dirname "$0")" && pwd)"
+if [ -n "${GLASSY_EXT:-}" ]; then bash "$HERE/presets/extension-standalone.sh" $GLASSY_EXT; exit $?; fi
+if [ "$GLASSY_ONLY" = "dock" ]; then bash "$HERE/presets/dock-standalone.sh"; exit $?; fi
 mkdir -p "$(dirname "$EXT_DEST")"
 rm -rf "$EXT_DEST"
 cp -r "$SRC" "$EXT_DEST"
