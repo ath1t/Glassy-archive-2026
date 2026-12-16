@@ -547,8 +547,8 @@
 /* Glassy: kill inherited accent border/slider in Quick Settings */
 .quick-settings .quick-toggle,
 .quick-settings .quick-toggle:checked,
-.quick-settings .quick-menu-toggle .quick-toggle,
-.quick-settings .quick-menu-toggle .quick-toggle:checked {
+.quick-settings .quick-menu-toggle .quick-toggle, .quick-settings .quick-toggle-has-menu .quick-toggle,
+.quick-settings .quick-menu-toggle .quick-toggle, .quick-settings .quick-toggle-has-menu .quick-toggle:checked {
     border-color: rgba(255, 255, 255, 0.25);
     box-shadow: none;
 }
@@ -557,8 +557,8 @@
     -barlevel-background-color: rgba(255, 255, 255, 0.25);
 }
 .quick-settings .quick-toggle,
-.quick-settings .quick-menu-toggle,
-.quick-settings .quick-menu-toggle .quick-toggle {
+.quick-settings .quick-menu-toggle, .quick-settings .quick-toggle-has-menu,
+.quick-settings .quick-menu-toggle .quick-toggle, .quick-settings .quick-toggle-has-menu .quick-toggle {
     background-color: transparent;
     border: none;
     box-shadow: none;
@@ -566,7 +566,7 @@
 
 /* Golden Gate buttons: white icon circle, bold white label */
 .quick-settings .quick-toggle StIcon,
-.quick-settings .quick-menu-toggle StIcon {
+.quick-settings .quick-menu-toggle, .quick-settings .quick-toggle-has-menu StIcon {
     background-color: #ffffff;
     border-radius: 999px;
     padding: 9px;
@@ -583,9 +583,9 @@
 
 /* Quick Settings text always black */
 .quick-settings .quick-toggle .quick-toggle-title,
-.quick-settings .quick-menu-toggle .quick-toggle-title { color: #000000; }
+.quick-settings .quick-menu-toggle .quick-toggle, .quick-settings .quick-toggle-has-menu .quick-toggle-title { color: #000000; }
 .quick-settings .quick-toggle .quick-toggle-subtitle,
-.quick-settings .quick-menu-toggle .quick-toggle-subtitle { color: rgba(0, 0, 0, 0.65); }
+.quick-settings .quick-menu-toggle .quick-toggle, .quick-settings .quick-toggle-has-menu .quick-toggle-subtitle { color: rgba(0, 0, 0, 0.65); }
 .quick-settings StLabel { color: #000000; }
 
 /* All Quick Settings icons black */
@@ -594,4 +594,4 @@
 .quick-settings .quick-settings-system-item StIcon { color: #000000; }
 /* Slimmer icon circle so labels stop truncating */
 .quick-settings .quick-toggle StIcon,
-.quick-settings .quick-menu-toggle StIcon { padding: 6px; icon-size: 18px; }
+.quick-settings .quick-menu-toggle, .quick-settings .quick-toggle-has-menu StIcon { padding: 6px; icon-size: 18px; }

@@ -171,7 +171,7 @@ if [ -f "$CSS_SRC" ]; then
     CSS_DEST="$HOME/.config/$gtk/gtk.css"
     mkdir -p "$(dirname "$CSS_DEST")"
     if [ -f "$CSS_DEST" ] && ! grep -q 'Glassy macOS traffic lights' "$CSS_DEST"; then
-      cp "$CSS_DEST" "$CSS_DEST.glassy-backup"
+      [ -f "$CSS_DEST.glassy-backup" ] || cp "$CSS_DEST" "$CSS_DEST.glassy-backup"
     fi
     cp "$CSS_SRC" "$CSS_DEST"
   done
@@ -270,7 +270,7 @@ set_key quick-settings-toggle-tint-strength 0.0
 # Contrast polish: deeper glass, readable text over bright wallpaper.
 set_key quick-settings-tint-strength 0.38
 set_key quick-settings-brightness 0.95
-set_key quick-settings-adaptive-text true
+set_key quick-settings-enable-adaptive-text-color true
 set_key panel-menu-tint-strength 0.38
 
 # Liquid Glass feel: clearer, refractive, specular rim, chromatic edge.
@@ -325,7 +325,7 @@ set_key panel-menu-tint-color "'#ffffff'"
 # Kyant SDF refraction tuning (docs/KYANT-REFRACTION.md).
 set_key glass-displacement-scale 2.0
 set_key glass-profile-shape-n 2.0
-set_key glass-lens-inward 0.5
+set_key glass-lens-inward true
 set_key glass-chroma-strength 0.3
 set_key glass-edge-smoothing 1.0
 
@@ -366,7 +366,7 @@ set_key top-bar-osd-grow true
 set_key dock-menus-grow true
 gsettings set org.gnome.desktop.interface enable-animations true 2>/dev/null || true
 
-set_key quick-settings-adaptive-text false
+set_key quick-settings-enable-adaptive-text-color false
 
 # Calmer spring: no truncation/flicker during QS grow animation.
 set_key quick-settings-spring-stiffness 140
@@ -386,7 +386,7 @@ set_key menu-grow-from-button false
 
 # Anti-flicker: stable capture settings.
 set_key glass-backdrop-highlights false
-set_key glass-blur-downscale 1.0
+set_key glass-blur-downscale 1
 set_key glass-chroma-strength 0.1
 set_key quick-settings-toggle-animation false
 

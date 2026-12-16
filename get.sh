@@ -12,8 +12,8 @@ set -euo pipefail
 # Modular install: --only dock,quick-settings / --skip system / --list
 while [ $# -gt 0 ]; do
   case "$1" in
-    --only) [ $# -ge 2 ] && [ -n "$2" ] || { echo "--only needs a component list" >&2; exit 1; }; GLASSY_ONLY="$2"; shift 2 ;;
-    --skip) [ $# -ge 2 ] && [ -n "$2" ] || { echo "--skip needs a component list" >&2; exit 1; }; GLASSY_SKIP="$2"; shift 2 ;;
+    --only) [ $# -ge 2 ] && [ -n "$2" ] || { echo "--only needs a component list" >&2; exit 1; }; GLASSY_ONLY="$2"; GLASSY_ONLY_SET=1; shift 2 ;;
+    --skip) [ $# -ge 2 ] && [ -n "$2" ] || { echo "--skip needs a component list" >&2; exit 1; }; GLASSY_SKIP="$2"; GLASSY_SKIP_SET=1; shift 2 ;;
     --list) echo "dock menubar quick-settings menus notifications traffic-lights lockscreen clock material system"; exit 0 ;;
     --reset) GLASSY_RESET=1; shift ;;
     *) echo "unknown option: $1" >&2; exit 1 ;;
@@ -22,6 +22,8 @@ done
 GLASSY_ONLY="${GLASSY_ONLY:-}"; GLASSY_SKIP="${GLASSY_SKIP:-}"
 GLASSY_ONLY="${GLASSY_ONLY//[[:space:]]/}"; GLASSY_SKIP="${GLASSY_SKIP//[[:space:]]/}"
 export GLASSY_ONLY="${GLASSY_ONLY:-}" GLASSY_SKIP="${GLASSY_SKIP:-}"
+if [ "${GLASSY_ONLY_SET:-0}" = "1" ] && [ -z "$GLASSY_ONLY" ]; then echo "--only needs a component list" >&2; exit 1; fi
+if [ "${GLASSY_SKIP_SET:-0}" = "1" ] && [ -z "$GLASSY_SKIP" ]; then echo "--skip needs a component list" >&2; exit 1; fi
 if [ -n "$GLASSY_ONLY" ] && [ -n "$GLASSY_SKIP" ]; then echo "use --only or --skip, not both" >&2; exit 1; fi
 # Validate --skip names too (aliases normalized).
 if [ -n "$GLASSY_SKIP" ]; then
@@ -46,6 +48,7 @@ if [ -z "$GLASSY_ONLY" ] && [ -n "$GLASSY_SKIP" ]; then
   for c in dock menubar quick-settings menus notifications traffic-lights lockscreen clock material system; do
     case ",$GLASSY_SKIP," in *",$c,"*) ;; *) GLASSY_ONLY="${GLASSY_ONLY:+$GLASSY_ONLY,}$c" ;; esac
   done
+  if [ -z "$GLASSY_ONLY" ]; then echo "nothing to install: --skip named every component" >&2; exit 1; fi
   export GLASSY_ONLY
 fi
 # Interactive menu: no flags + a real terminal -> choose by number.
@@ -99,7 +102,7 @@ EXT_DEST="$HOME/.local/share/gnome-shell/extensions/$UUID"
 REPO_URL="https://github.com/ath1t/Glassy.git"
 REF="${GLASSY_REF:-main}"  # pin a release: GLASSY_REF=v2.2.0
 # Reset-only: use local copy if present, no download/install first.
-if [ "${GLASSY_RESET:-0}" = "1" ] && [ -f "$DEST/reset.sh" ]; then
+if [ "${GLASSY_RESET:-0}" = "1" ] && [ "${GLASSY_GET_DRY_RUN:-0}" != "1" ] && [ -f "$DEST/reset.sh" ]; then
   bash "$DEST/reset.sh"
   exit 0
 fi
@@ -272,7 +275,7 @@ if { [ -z "${GLASSY_ONLY:-}" ] || case ",$GLASSY_ONLY," in *,system,*|*,traffic-
   for css in "$HOME/.config/gtk-4.0/gtk.css" "$HOME/.config/gtk-3.0/gtk.css"; do
     if [ -f "$css" ] && grep -q 'glassy-theme-v1' "$css"; then
       fix "stale mint libadwaita override in $css, replacing with traffic lights"
-      cp "$css" "$css.glassy-backup" 2>/dev/null || true
+      [ -f "$css.glassy-backup" ] || cp "$css" "$css.glassy-backup" 2>/dev/null || true
       cp "$DEST/presets/gtk-macos.css" "$css" 2>/dev/null || true
     fi
   done

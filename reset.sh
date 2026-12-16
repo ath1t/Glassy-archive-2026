@@ -45,6 +45,7 @@ gsettings set org.gnome.desktop.interface icon-theme 'Yaru' 2>/dev/null || true
 gsettings set org.gnome.desktop.interface color-scheme 'default' 2>/dev/null || true
 gsettings set org.gnome.desktop.wm.preferences theme 'Yaru' 2>/dev/null || true
 
+rm -f "$HOME/.local/share/glassy/"*preset* 2>/dev/null || true
 echo ""
 echo "GNOME theme reset completed!"
 echo "Please log out and log back in."

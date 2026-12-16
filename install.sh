@@ -5,8 +5,8 @@ set -euo pipefail
 # Modular install: --only dock,quick-settings / --skip system / --list
 while [ $# -gt 0 ]; do
   case "$1" in
-    --only) [ $# -ge 2 ] && [ -n "$2" ] || { echo "--only needs a component list" >&2; exit 1; }; GLASSY_ONLY="$2"; shift 2 ;;
-    --skip) [ $# -ge 2 ] && [ -n "$2" ] || { echo "--skip needs a component list" >&2; exit 1; }; GLASSY_SKIP="$2"; shift 2 ;;
+    --only) [ $# -ge 2 ] && [ -n "$2" ] || { echo "--only needs a component list" >&2; exit 1; }; GLASSY_ONLY="$2"; GLASSY_ONLY_SET=1; shift 2 ;;
+    --skip) [ $# -ge 2 ] && [ -n "$2" ] || { echo "--skip needs a component list" >&2; exit 1; }; GLASSY_SKIP="$2"; GLASSY_SKIP_SET=1; shift 2 ;;
     --list) echo "dock menubar quick-settings menus notifications traffic-lights lockscreen clock material system"; exit 0 ;;
     --reset) GLASSY_RESET=1; shift ;;
     *) echo "unknown option: $1" >&2; exit 1 ;;
@@ -15,6 +15,8 @@ done
 GLASSY_ONLY="${GLASSY_ONLY:-}"; GLASSY_SKIP="${GLASSY_SKIP:-}"
 GLASSY_ONLY="${GLASSY_ONLY//[[:space:]]/}"; GLASSY_SKIP="${GLASSY_SKIP//[[:space:]]/}"
 export GLASSY_ONLY="${GLASSY_ONLY:-}" GLASSY_SKIP="${GLASSY_SKIP:-}"
+if [ "${GLASSY_ONLY_SET:-0}" = "1" ] && [ -z "$GLASSY_ONLY" ]; then echo "--only needs a component list" >&2; exit 1; fi
+if [ "${GLASSY_SKIP_SET:-0}" = "1" ] && [ -z "$GLASSY_SKIP" ]; then echo "--skip needs a component list" >&2; exit 1; fi
 if [ -n "$GLASSY_ONLY" ] && [ -n "$GLASSY_SKIP" ]; then echo "use --only or --skip, not both" >&2; exit 1; fi
 # Validate --skip names too (aliases normalized).
 if [ -n "$GLASSY_SKIP" ]; then
@@ -39,6 +41,7 @@ if [ -z "$GLASSY_ONLY" ] && [ -n "$GLASSY_SKIP" ]; then
   for c in dock menubar quick-settings menus notifications traffic-lights lockscreen clock material system; do
     case ",$GLASSY_SKIP," in *",$c,"*) ;; *) GLASSY_ONLY="${GLASSY_ONLY:+$GLASSY_ONLY,}$c" ;; esac
   done
+  if [ -z "$GLASSY_ONLY" ]; then echo "nothing to install: --skip named every component" >&2; exit 1; fi
   export GLASSY_ONLY
 fi
 # Validate component names before doing anything.
