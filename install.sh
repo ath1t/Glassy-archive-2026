@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Glassy local installer: run from a clone of ath1t/Glassy.
 # For the one-line install see get.sh.
-set -euo pipefail
+set -efuo pipefail
 # Modular install: --only dock,quick-settings / --skip system / --list
 while [ $# -gt 0 ]; do
   case "$1" in

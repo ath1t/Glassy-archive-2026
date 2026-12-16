@@ -104,7 +104,8 @@ fi
 
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 DEST="${GLASSY_HOME:-$HOME/.local/share/glassy/repo}"
-case "$DEST" in "$HOME"|"$HOME/"|"/"|"") echo "refusing unsafe GLASSY_HOME: $DEST" >&2; exit 1 ;; esac
+DEST="$(python3 -c 'import os,sys; print(os.path.realpath(sys.argv[1]))' "$DEST" 2>/dev/null || echo "$DEST")"
+case "$DEST" in "$HOME"|"/"|"$HOME/.config"|"$HOME/.local"|"$HOME/.local/share") echo "refusing unsafe GLASSY_HOME: $DEST" >&2; exit 1 ;; esac
 if [ -d "$DEST/.git" ] && command -v git >/dev/null 2>&1; then
   origin="$(git -C "$DEST" remote get-url origin 2>/dev/null || echo '')"
   case "$origin" in *ath1t/Glassy*) ;; *) echo "refusing: $DEST is not an ath1t/Glassy checkout ($origin)" >&2; exit 1 ;; esac
@@ -191,7 +192,7 @@ fix() { # auto-fix notice, on its own line
   echo "🔧 auto-fix: $1"
 }
 
-if [ "${GLASSY_GET_DRY_RUN:-0}" = "1" ]; then
+if case "${GLASSY_GET_DRY_RUN:-0}" in 1|true|yes|TRUE|YES|on) true;; *) false;; esac; then
   echo "[dry-run] would fetch Glassy into $DEST (auto-fixing stale/broken copies)"
   echo "[dry-run] would install $UUID to $EXT_DEST and enable it"
   exit 0
