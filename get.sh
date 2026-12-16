@@ -49,7 +49,7 @@ if [ -z "$GLASSY_ONLY" ] && [ -n "$GLASSY_SKIP" ]; then
   export GLASSY_ONLY
 fi
 # Interactive menu: no flags + a real terminal -> choose by number.
-if [ -z "$GLASSY_ONLY" ] && [ -z "$GLASSY_SKIP" ] && [ "${GLASSY_RESET:-0}" != "1" ] && [ -r /dev/tty ] && [ "${GLASSY_NO_MENU:-0}" != "1" ]; then
+if [ -z "$GLASSY_ONLY" ] && [ -z "$GLASSY_SKIP" ] && [ "${GLASSY_RESET:-0}" != "1" ] && [ -r /dev/tty ] && [ "${GLASSY_NO_MENU:-0}" != "1" ] && [ "${GLASSY_GET_DRY_RUN:-0}" != "1" ]; then
   {
     echo ""
     echo "Glassy - choose what to install (comma-separated, e.g. 1,3,6):"
@@ -97,6 +97,12 @@ UUID="liquid-glass@thinkingcoding1231.gmail.com"
 DEST="${GLASSY_HOME:-$HOME/.local/share/glassy/repo}"
 EXT_DEST="$HOME/.local/share/gnome-shell/extensions/$UUID"
 REPO_URL="https://github.com/ath1t/Glassy.git"
+REF="${GLASSY_REF:-main}"  # pin a release: GLASSY_REF=v2.2.0
+# Reset-only: use local copy if present, no download/install first.
+if [ "${GLASSY_RESET:-0}" = "1" ] && [ -f "$DEST/reset.sh" ]; then
+  bash "$DEST/reset.sh"
+  exit 0
+fi
 
 # --- CLI animation (real terminals only) ---------------------------------------
 ANIMATED=0
@@ -174,9 +180,9 @@ download() {
     local tmp tarball
     tmp="$(mktemp -d)"; tarball="$tmp/glassy.tar.gz"
     if command -v curl >/dev/null 2>&1; then
-      curl -fsSL https://codeload.github.com/ath1t/Glassy/tar.gz/refs/heads/main -o "$tarball"
+      curl -fsSL https://codeload.github.com/ath1t/Glassy/tar.gz/$REF -o "$tarball"
     elif command -v wget >/dev/null 2>&1; then
-      wget -q https://codeload.github.com/ath1t/Glassy/tar.gz/refs/heads/main -O "$tarball"
+      wget -q https://codeload.github.com/ath1t/Glassy/tar.gz/$REF -O "$tarball"
     else
       echo "Need git, curl or wget to download Glassy." >&2; exit 1
     fi
