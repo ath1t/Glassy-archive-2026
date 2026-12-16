@@ -135,24 +135,21 @@ if [ -t 1 ] && [ -z "${NO_COLOR:-}" ] && [ "${TERM:-dumb}" != "dumb" ] \
 fi
 banner() {
   if [ "$ANIMATED" -eq 1 ]; then
-    local word="GLASSY" i r g b
-    # Truecolor gradient reveal, letter by letter.
-    for ((i=0;i<${#word};i++)); do
-      r=$(( 80 + i*30 )); g=$(( 200 - i*20 )); b=255
-      printf '\033[1m\033[38;2;%d;%d;%dm%s\033[0m' "$r" "$g" "$b" "${word:i:1}"
-      sleep 0.07
+    local art=(
+'   ██████╗ ██╗      █████╗ ███████╗███████╗██╗   ██╗'
+'  ██╔════╝ ██║     ██╔══██╗██╔════╝██╔════╝╚██╗ ██╔╝'
+'  ██║  ███╗██║     ███████║███████╗███████╗ ╚████╔╝ '
+'  ██║   ██║██║     ██╔══██║╚════██║╚════██║  ╚██╔╝  '
+'  ╚██████╔╝███████╗██║  ██║███████║███████║   ██║   '
+'   ╚═════╝ ╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝   ╚═╝   '
+    )
+    local colors=('100;180;255' '110;170;255' '130;160;255' '150;140;255' '170;125;255' '190;110;255')
+    local i
+    for i in "${!art[@]}"; do
+      printf '\033[1m\033[38;2;%sm%s\033[0m\n' "${colors[$i]}" "${art[$i]}"
+      sleep 0.05
     done
-    printf ' \033[38;2;255;180;255m✨\033[0m\n'
-    # Shimmer sweep across a glass bar.
-    local bar="━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" j
-    for ((j=0;j<${#bar};j+=4)); do
-      printf '\r\033[38;2;100;180;255m%s\033[38;2;255;255;255m%s\033[38;2;180;120;255m%s\033[0m' "${bar:0:j}" "${bar:j:4}" "${bar:j+4}"
-      sleep 0.02
-    done
-    printf '\n\033[38;2;180;120;255m╭────────────────────────────────────────╮\033[0m\n'
-    printf '\033[38;2;180;120;255m│\033[0m  \033[1m🪟 Liquid Glass for GNOME Shell\033[0m     \033[38;2;180;120;255m│\033[0m\n'
-    printf '\033[38;2;180;120;255m│\033[0m  \033[2mmacOS taste · refraction · one line\033[0m  \033[38;2;180;120;255m│\033[0m\n'
-    printf '\033[38;2;180;120;255m╰────────────────────────────────────────╯\033[0m\n\n'
+    printf '\033[2m        🪟 Liquid Glass for GNOME Shell ✨\033[0m\n\n'
   else
     echo "Glassy - Liquid Glass for GNOME Shell"
   fi
