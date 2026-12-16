@@ -129,20 +129,33 @@ if [ -t 1 ] && [ -z "${NO_COLOR:-}" ] && [ "${TERM:-dumb}" != "dumb" ] \
 fi
 banner() {
   if [ "$ANIMATED" -eq 1 ]; then
-    local colors=(81 75 69 63 99 141 177)
-    local frames=("G" "Gl" "Gla" "Glas" "Glass" "Glassy" "Glassy ✨")
-    local i
-    for i in "${!frames[@]}"; do
-      printf '\r\033[1m\033[38;5;%sm%s\033[0m\033[K' "${colors[$i]}" "${frames[$i]}"
-      sleep 0.06
+    local word="GLASSY" i r g b
+    # Truecolor gradient reveal, letter by letter.
+    for ((i=0;i<${#word};i++)); do
+      r=$(( 80 + i*30 )); g=$(( 200 - i*20 )); b=255
+      printf '\033[1m\033[38;2;%d;%d;%dm%s\033[0m' "$r" "$g" "$b" "${word:i:1}"
+      sleep 0.07
     done
-    printf '\n\033[38;5;141m╭────────────────────────────────────────╮\033[0m\n'
-    printf '\033[38;5;141m│\033[0m  \033[1mLiquid Glass for GNOME Shell\033[0m        \033[38;5;141m│\033[0m\n'
-    printf '\033[38;5;141m│\033[0m  \033[2mmacOS taste · one-line install\033[0m       \033[38;5;141m│\033[0m\n'
-    printf '\033[38;5;141m╰────────────────────────────────────────╯\033[0m\n\n'
+    printf ' \033[38;2;255;180;255m✨\033[0m\n'
+    # Shimmer sweep across a glass bar.
+    local bar="━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" j
+    for ((j=0;j<${#bar};j+=4)); do
+      printf '\r\033[38;2;100;180;255m%s\033[38;2;255;255;255m%s\033[38;2;180;120;255m%s\033[0m' "${bar:0:j}" "${bar:j:4}" "${bar:j+4}"
+      sleep 0.02
+    done
+    printf '\n\033[38;2;180;120;255m╭────────────────────────────────────────╮\033[0m\n'
+    printf '\033[38;2;180;120;255m│\033[0m  \033[1m🪟 Liquid Glass for GNOME Shell\033[0m     \033[38;2;180;120;255m│\033[0m\n'
+    printf '\033[38;2;180;120;255m│\033[0m  \033[2mmacOS taste · refraction · one line\033[0m  \033[38;2;180;120;255m│\033[0m\n'
+    printf '\033[38;2;180;120;255m╰────────────────────────────────────────╯\033[0m\n\n'
   else
     echo "Glassy - Liquid Glass for GNOME Shell"
   fi
+}
+celebrate() {
+  [ "$ANIMATED" -eq 1 ] || return 0
+  local bits='✨💎🪟🌈⭐' i
+  for ((i=0;i<5;i++)); do printf '%s ' "${bits:i:1}"; sleep 0.08; done
+  printf '\n'
 }
 spinner() { # label command...
   local label="$1"; shift
@@ -347,6 +360,6 @@ if command -v gsettings >/dev/null 2>&1; then
 fi
 [ -f "$EXT_DEST/metadata.json" ] && echo "✓ extension installed: $EXT_DEST" || echo "✗ extension missing"
 [ -n "${GLASSY_ONLY:-}" ] && echo "✓ components applied: $GLASSY_ONLY" || { ls "$HOME/.local/share/glassy/"*preset* >/dev/null 2>&1 && echo "✓ macOS preset applied" || echo "✗ preset not applied"; }
-echo "✨ Glassy installed. Tune it in the extension preferences (Effects page)."
+celebrate; echo "✨ Glassy installed. Tune it in the extension preferences (Effects page)."
 echo "First install on Wayland needs a log out/in before the Shell loads it."
 echo "Undo: bash $DEST/uninstall.sh"
