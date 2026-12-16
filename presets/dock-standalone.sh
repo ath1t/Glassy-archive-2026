@@ -16,5 +16,7 @@ if [ ! -d "$DEST" ]; then
   fi
   rm -rf "$tmp"
 fi
+# Avoid two docks: disable Ubuntu Dock if present.
+command -v gnome-extensions >/dev/null 2>&1 && gnome-extensions disable ubuntu-dock@ubuntu.com 2>/dev/null || true
 command -v gnome-extensions >/dev/null 2>&1 && gnome-extensions enable "$UUID" 2>/dev/null || true
 echo "✓ Dash to Dock installed from ubuntu/dash-to-dock (standalone). Log out/in if not visible."
