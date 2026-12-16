@@ -8,7 +8,7 @@
 # repaired automatically (diverged clone, incomplete download, missing
 # compiled schemas/resources, extension not enabled).
 # Undo: bash ~/.local/share/glassy/repo/uninstall.sh
-set -euo pipefail
+set -efuo pipefail
 # Modular install: --only dock,quick-settings / --skip system / --list
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -52,7 +52,7 @@ if [ -z "$GLASSY_ONLY" ] && [ -n "$GLASSY_SKIP" ]; then
   export GLASSY_ONLY
 fi
 # Interactive menu: no flags + a real terminal -> choose by number.
-if [ -z "$GLASSY_ONLY" ] && [ -z "$GLASSY_SKIP" ] && [ "${GLASSY_RESET:-0}" != "1" ] && [ -r /dev/tty ] && [ "${GLASSY_NO_MENU:-0}" != "1" ] && [ "${GLASSY_GET_DRY_RUN:-0}" != "1" ]; then
+if [ -z "$GLASSY_ONLY" ] && [ -z "$GLASSY_SKIP" ] && [ "${GLASSY_RESET:-0}" != "1" ] && [ -r /dev/tty ] && [ "${GLASSY_NO_MENU:-0}" != "1" ] && [ "${GLASSY_GET_DRY_RUN:-0}" = "0" ]; then
   {
     echo ""
     echo "Glassy - choose what to install (comma-separated, e.g. 1,3,6):"
@@ -63,7 +63,7 @@ if [ -z "$GLASSY_ONLY" ] && [ -z "$GLASSY_SKIP" ] && [ "${GLASSY_RESET:-0}" != "
     echo "  R) Reset theme to Ubuntu Yaru defaults"
     printf "Choice [0]: "
   } > /dev/tty
-  read -r CHOICE < /dev/tty || CHOICE=""
+  read -r CHOICE < /dev/tty || { echo "aborted" >&2; exit 1; }
   CHOICE="${CHOICE//[[:space:]]/}"
   case "$CHOICE" in
     ""|0) ;;
@@ -98,11 +98,16 @@ fi
 
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 DEST="${GLASSY_HOME:-$HOME/.local/share/glassy/repo}"
+case "$DEST" in "$HOME"|"$HOME/"|"/"|"") echo "refusing unsafe GLASSY_HOME: $DEST" >&2; exit 1 ;; esac
+if [ -d "$DEST/.git" ] && command -v git >/dev/null 2>&1; then
+  origin="$(git -C "$DEST" remote get-url origin 2>/dev/null || echo '')"
+  case "$origin" in *ath1t/Glassy*) ;; *) echo "refusing: $DEST is not an ath1t/Glassy checkout ($origin)" >&2; exit 1 ;; esac
+fi
 EXT_DEST="$HOME/.local/share/gnome-shell/extensions/$UUID"
 REPO_URL="https://github.com/ath1t/Glassy.git"
 REF="${GLASSY_REF:-main}"  # pin a release: GLASSY_REF=v2.2.0
 # Reset-only: use local copy if present, no download/install first.
-if [ "${GLASSY_RESET:-0}" = "1" ] && [ "${GLASSY_GET_DRY_RUN:-0}" != "1" ]; then
+if [ "${GLASSY_RESET:-0}" = "1" ] && [ "${GLASSY_GET_DRY_RUN:-0}" = "0" ]; then
   # Fresh reset first; local copy only as offline fallback.
   if command -v curl >/dev/null 2>&1 && curl -fsSL "https://raw.githubusercontent.com/ath1t/Glassy/$REF/reset.sh" | bash; then
     :

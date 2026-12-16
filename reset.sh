@@ -16,12 +16,18 @@ if gsettings list-schemas | grep -q "org.gnome.shell.extensions.user-theme"; the
     gsettings reset org.gnome.shell.extensions.user-theme name
 fi
 
-# Remove custom GTK overrides
-rm -f ~/.config/gtk-3.0/gtk.css
-rm -f ~/.config/gtk-3.0/gtk-dark.css
-rm -f ~/.config/gtk-4.0/gtk.css
-rm -f ~/.config/gtk-4.0/gtk-dark.css
-rm -f ~/.config/gtk-4.0/dank-colors.css
+# Remove custom GTK overrides (backed up; original restored if saved)
+for css in ~/.config/gtk-3.0/gtk.css ~/.config/gtk-3.0/gtk-dark.css \
+  ~/.config/gtk-4.0/gtk.css ~/.config/gtk-4.0/gtk-dark.css \
+  ~/.config/gtk-4.0/dank-colors.css; do
+  [ -f "$css" ] && cp "$css" "$css.reset-backup"
+  rm -f "$css"
+  if [ -f "$css.glassy-backup" ] && ! grep -q "Glassy macOS traffic lights" "$css.glassy-backup"; then
+    cp "$css.glassy-backup" "$css"
+  fi
+done
+rm -f ~/.local/share/glassy/*preset* 2>/dev/null || true
+command -v gnome-extensions >/dev/null 2>&1 && gnome-extensions disable liquid-glass@thinkingcoding1231.gmail.com 2>/dev/null || true
 
 # Apply Ubuntu Yaru defaults
 gsettings set org.gnome.desktop.interface gtk-theme 'Yaru'

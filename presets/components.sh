@@ -61,7 +61,7 @@ comp_quick_settings() {
   set_key quick-settings-blur-radius 14
   set_key quick-settings-toggle-corner-radius 28.0
   set_key quick-settings-toggle-tint-strength 0.0
-  set_key quick-settings-adaptive-text false
+  set_key quick-settings-enable-adaptive-text-color false
   set_key quick-settings-outline-color "'#ffffff'"
   set_key quick-settings-outline-width 1.0
   set_key quick-settings-grow-from-button false
@@ -124,11 +124,11 @@ comp_material() {
   set_key glass-sheen-intensity 0.25
   set_key glass-displacement-scale 2.0
   set_key glass-profile-shape-n 2.0
-  set_key glass-lens-inward 0.5
+  set_key glass-lens-inward true
   set_key glass-chroma-strength 0.1
   set_key glass-corner-smoothing 0.6
   set_key glass-backdrop-highlights false
-  set_key glass-blur-downscale 1.0
+  set_key glass-blur-downscale 1
 }
 comp_system() {
   gsettings set org.gnome.desktop.interface accent-color 'blue' 2>/dev/null || true
