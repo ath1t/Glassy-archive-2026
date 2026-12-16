@@ -48,6 +48,39 @@ if [ -z "$GLASSY_ONLY" ] && [ -n "$GLASSY_SKIP" ]; then
   done
   export GLASSY_ONLY
 fi
+# Interactive menu: no flags + a real terminal -> choose by number.
+if [ -z "$GLASSY_ONLY" ] && [ -z "$GLASSY_SKIP" ] && [ "${GLASSY_RESET:-0}" != "1" ] && [ -r /dev/tty ] && [ "${GLASSY_NO_MENU:-0}" != "1" ]; then
+  {
+    echo ""
+    echo "Glassy - choose what to install (comma-separated, e.g. 1,3,6):"
+    echo "  1) Dock            2) Menu bar       3) Quick Settings"
+    echo "  4) Menus           5) Notifications  6) Traffic lights"
+    echo "  7) Lock screen     8) Clock/launcher 9) Material"
+    echo " 10) System          0) Everything (full macOS preset)"
+    echo "  R) Reset theme to Ubuntu Yaru defaults"
+    printf "Choice [0]: "
+  } > /dev/tty
+  read -r CHOICE < /dev/tty || CHOICE=""
+  CHOICE="${CHOICE//[[:space:]]/}"
+  case "$CHOICE" in
+    ""|0) ;;
+    [Rr]) GLASSY_RESET=1 ;;
+    *)
+      GLASSY_ONLY=""
+      OLDIFS="$IFS"; IFS=','
+      for n in $CHOICE; do
+        case "$n" in
+          1) c=dock ;; 2) c=menubar ;; 3) c=quick-settings ;; 4) c=menus ;;
+          5) c=notifications ;; 6) c=traffic-lights ;; 7) c=lockscreen ;;
+          8) c=clock ;; 9) c=material ;; 10) c=system ;;
+          *) echo "unknown choice: $n" >&2; exit 1 ;;
+        esac
+        GLASSY_ONLY="${GLASSY_ONLY:+$GLASSY_ONLY,}$c"
+      done
+      IFS="$OLDIFS"; export GLASSY_ONLY
+      ;;
+  esac
+fi
 # Validate component names before doing anything.
 if [ -n "$GLASSY_ONLY" ]; then
   OLDIFS="$IFS"; IFS=','
