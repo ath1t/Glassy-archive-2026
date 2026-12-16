@@ -102,8 +102,16 @@ EXT_DEST="$HOME/.local/share/gnome-shell/extensions/$UUID"
 REPO_URL="https://github.com/ath1t/Glassy.git"
 REF="${GLASSY_REF:-main}"  # pin a release: GLASSY_REF=v2.2.0
 # Reset-only: use local copy if present, no download/install first.
-if [ "${GLASSY_RESET:-0}" = "1" ] && [ "${GLASSY_GET_DRY_RUN:-0}" != "1" ] && [ -f "$DEST/reset.sh" ]; then
-  bash "$DEST/reset.sh"
+if [ "${GLASSY_RESET:-0}" = "1" ] && [ "${GLASSY_GET_DRY_RUN:-0}" != "1" ]; then
+  if [ -f "$DEST/reset.sh" ]; then
+    bash "$DEST/reset.sh"
+  elif command -v curl >/dev/null 2>&1; then
+    curl -fsSL "https://raw.githubusercontent.com/ath1t/Glassy/$REF/reset.sh" | bash
+  elif command -v wget >/dev/null 2>&1; then
+    wget -qO- "https://raw.githubusercontent.com/ath1t/Glassy/$REF/reset.sh" | bash
+  else
+    echo "Need curl or wget for --reset." >&2; exit 1
+  fi
   exit 0
 fi
 
