@@ -54,14 +54,20 @@ fi
 # Interactive menu: no flags + a real terminal -> choose by number.
 if [ -z "$GLASSY_ONLY" ] && [ -z "$GLASSY_SKIP" ] && [ "${GLASSY_RESET:-0}" != "1" ] && [ -r /dev/tty ] && [ "${GLASSY_NO_MENU:-0}" != "1" ] && [ "${GLASSY_GET_DRY_RUN:-0}" = "0" ]; then
   {
-    echo ""
-    echo "Glassy - choose what to install (comma-separated, e.g. 1,3,6):"
-    echo "  1) Dock            2) Menu bar       3) Quick Settings"
-    echo "  4) Menus           5) Notifications  6) Traffic lights"
-    echo "  7) Lock screen     8) Clock/launcher 9) Material"
-    echo " 10) System          0) Everything (full macOS preset)"
-    echo "  R) Reset theme to Ubuntu Yaru defaults"
-    printf "Choice [0]: "
+    B='\033[38;2;100;180;255m'; P='\033[38;2;180;120;255m'; D='\033[2m'; N='\033[0m'; W='\033[1m'
+    printf "\n${P}╭──────────────────────────────────────────────╮${N}\n"
+    printf "${P}│${N}  ${W}🪟 Glassy installer${N}  ${D}choose components${N}      ${P}│${N}\n"
+    printf "${P}├──────────────────────────────────────────────┤${N}\n"
+    printf "${P}│${N}  ${B}[1]${N} Dock            ${B}[2]${N} Menu bar          ${P}│${N}\n"
+    printf "${P}│${N}  ${B}[3]${N} Quick Settings  ${B}[4]${N} Menus             ${P}│${N}\n"
+    printf "${P}│${N}  ${B}[5]${N} Notifications   ${B}[6]${N} Traffic lights    ${P}│${N}\n"
+    printf "${P}│${N}  ${B}[7]${N} Lock screen     ${B}[8]${N} Clock/launcher    ${P}│${N}\n"
+    printf "${P}│${N}  ${B}[9]${N} Material        ${B}[10]${N} System           ${P}│${N}\n"
+    printf "${P}├──────────────────────────────────────────────┤${N}\n"
+    printf "${P}│${N}  ${W}[0]${N} Everything ${D}(full macOS preset)${N}          ${P}│${N}\n"
+    printf "${P}│${N}  ${W}[R]${N} Reset theme ${D}(Ubuntu Yaru defaults)${N}     ${P}│${N}\n"
+    printf "${P}╰──────────────────────────────────────────────╯${N}\n"
+    printf "${D}comma-separated, e.g. 1,3,6${N}\n${W}Choice [0]:${N} "
   } > /dev/tty
   read -r CHOICE < /dev/tty || { echo "aborted" >&2; exit 1; }
   CHOICE="${CHOICE//[[:space:]]/}"
