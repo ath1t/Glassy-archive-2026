@@ -5,13 +5,32 @@ set -euo pipefail
 # Modular install: --only dock,quick-settings / --skip system / --list
 while [ $# -gt 0 ]; do
   case "$1" in
-    --only) GLASSY_ONLY="$2"; shift 2 ;;
-    --skip) GLASSY_SKIP="$2"; shift 2 ;;
+    --only) [ $# -ge 2 ] || { echo "--only needs a component list" >&2; exit 1; }; GLASSY_ONLY="$2"; shift 2 ;;
+    --skip) [ $# -ge 2 ] || { echo "--skip needs a component list" >&2; exit 1; }; GLASSY_SKIP="$2"; shift 2 ;;
     --list) echo "dock menubar quick-settings menus notifications traffic-lights lockscreen clock material system"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 1 ;;
   esac
 done
 export GLASSY_ONLY="${GLASSY_ONLY:-}" GLASSY_SKIP="${GLASSY_SKIP:-}"
+# --skip = all components except the named ones.
+if [ -z "$GLASSY_ONLY" ] && [ -n "$GLASSY_SKIP" ]; then
+  GLASSY_ONLY=""
+  for c in dock menubar quick-settings menus notifications traffic-lights lockscreen clock material system; do
+    case ",$GLASSY_SKIP," in *",$c,"*) ;; *) GLASSY_ONLY="${GLASSY_ONLY:+$GLASSY_ONLY,}$c" ;; esac
+  done
+  export GLASSY_ONLY
+fi
+# Validate component names before doing anything.
+if [ -n "$GLASSY_ONLY" ]; then
+  OLDIFS="$IFS"; IFS=','
+  for c in $GLASSY_ONLY; do
+    case " dock menubar quick-settings menus notifications traffic-lights lockscreen clock material system qs topbar buttons osd launcher glass accent fonts " in
+      *" $c "*) ;;
+      *) echo "unknown component: $c" >&2; exit 1 ;;
+    esac
+  done
+  IFS="$OLDIFS"
+fi
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 SRC="$(cd "$(dirname "$0")" && pwd)/$UUID"
 EXT_DEST="$HOME/.local/share/gnome-shell/extensions/$UUID"

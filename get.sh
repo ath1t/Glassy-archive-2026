@@ -12,13 +12,32 @@ set -euo pipefail
 # Modular install: --only dock,quick-settings / --skip system / --list
 while [ $# -gt 0 ]; do
   case "$1" in
-    --only) GLASSY_ONLY="$2"; shift 2 ;;
-    --skip) GLASSY_SKIP="$2"; shift 2 ;;
+    --only) [ $# -ge 2 ] || { echo "--only needs a component list" >&2; exit 1; }; GLASSY_ONLY="$2"; shift 2 ;;
+    --skip) [ $# -ge 2 ] || { echo "--skip needs a component list" >&2; exit 1; }; GLASSY_SKIP="$2"; shift 2 ;;
     --list) echo "dock menubar quick-settings menus notifications traffic-lights lockscreen clock material system"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 1 ;;
   esac
 done
 export GLASSY_ONLY="${GLASSY_ONLY:-}" GLASSY_SKIP="${GLASSY_SKIP:-}"
+# --skip = all components except the named ones.
+if [ -z "$GLASSY_ONLY" ] && [ -n "$GLASSY_SKIP" ]; then
+  GLASSY_ONLY=""
+  for c in dock menubar quick-settings menus notifications traffic-lights lockscreen clock material system; do
+    case ",$GLASSY_SKIP," in *",$c,"*) ;; *) GLASSY_ONLY="${GLASSY_ONLY:+$GLASSY_ONLY,}$c" ;; esac
+  done
+  export GLASSY_ONLY
+fi
+# Validate component names before doing anything.
+if [ -n "$GLASSY_ONLY" ]; then
+  OLDIFS="$IFS"; IFS=','
+  for c in $GLASSY_ONLY; do
+    case " dock menubar quick-settings menus notifications traffic-lights lockscreen clock material system qs topbar buttons osd launcher glass accent fonts " in
+      *" $c "*) ;;
+      *) echo "unknown component: $c" >&2; exit 1 ;;
+    esac
+  done
+  IFS="$OLDIFS"
+fi
 
 UUID="liquid-glass@thinkingcoding1231.gmail.com"
 DEST="${GLASSY_HOME:-$HOME/.local/share/glassy/repo}"
@@ -172,8 +191,8 @@ if [ "$ENABLED" -eq 0 ] && command -v gsettings >/dev/null 2>&1; then
   esac
   [ "$ENABLED" -eq 1 ] && fix "queued extension to enable at next login"
 fi
-# Auto-fix: leftover mint-green theme from old Glassy theme era.
-if command -v gsettings >/dev/null 2>&1; then
+# Auto-fix: leftover mint-green theme (full install or system/traffic-lights only).
+if { [ -z "${GLASSY_ONLY:-}" ] || case ",$GLASSY_ONLY," in *,system,*|*,traffic-lights,*) true;; *) false;; esac; } && command -v gsettings >/dev/null 2>&1; then
   SHELL_THEME="$(gsettings get org.gnome.shell.extensions.user-theme name 2>/dev/null || echo "''")"
   GTK_THEME="$(gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null || echo "''")"
   ACCENT="$(gsettings get org.gnome.desktop.interface accent-color 2>/dev/null || echo "''")"

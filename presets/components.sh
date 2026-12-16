@@ -116,7 +116,7 @@ comp_clock() {
   set_key launcher-spring-damping-fraction 0.8
 }
 comp_material() {
-  set_key glass-specular-intensity 0.35
+  set_key glass-specular-intensity 0.5
   set_key glass-rim-intensity 0.4
   set_key glass-sheen-intensity 0.25
   set_key glass-displacement-scale 2.0
@@ -142,9 +142,32 @@ comp_system() {
   fi
 }
 
+disable_comp() {
+  case "$1" in
+    dock) set_key enable-dock-glass false ;;
+    menubar) set_key top-bar-style "'off'" ;;
+    quick-settings) set_key enable-quick-settings-glass false ;;
+    menus) set_key enable-menu-glass false; set_key enable-desktop-menu-glass false ;;
+    notifications) set_key enable-notification-glass false; set_key enable-osd-glass false ;;
+    clock) set_key enable-glass-clock false; set_key enable-launcher false ;;
+    traffic-lights|lockscreen|material|system) : ;;
+  esac
+}
+ALL="dock menubar quick-settings menus notifications traffic-lights lockscreen clock material system"
 LIST="${1:-${GLASSY_ONLY:-}}"
 [ -n "$LIST" ] || { echo "usage: components.sh dock|menubar|quick-settings|menus|notifications|traffic-lights|lockscreen|clock|material|system[,more]" >&2; exit 1; }
+# Validate all names first; typo must not half-apply.
 IFS=',' read -ra PARTS <<< "$LIST"
+for part in "${PARTS[@]}"; do
+  case " $ALL qs topbar buttons osd launcher glass accent fonts " in
+    *" $part "*) ;;
+    *) echo "unknown component: $part" >&2; exit 1 ;;
+  esac
+done
+# True modular: turn unselected surfaces off.
+for comp in $ALL; do
+  case ",$LIST," in *",$comp,"*) ;; *) disable_comp "$comp" ;; esac
+done
 for part in "${PARTS[@]}"; do
   case "$part" in
     dock) comp_dock ;;
