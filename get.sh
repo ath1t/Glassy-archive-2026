@@ -16,7 +16,7 @@ while [ $# -gt 0 ]; do
     --skip) [ $# -ge 2 ] && [ -n "$2" ] || { echo "--skip needs a component list" >&2; exit 1; }; GLASSY_SKIP="$2"; GLASSY_SKIP_SET=1; shift 2 ;;
     --list) echo "dock menubar quick-settings menus notifications traffic-lights lockscreen clock material system"; exit 0 ;;
     --reset) GLASSY_RESET=1; shift ;;
-    --dock-only|--dock-standalone) GLASSY_DOCK_STANDALONE=1; shift ;;
+    --dock-only|--dock-standalone) GLASSY_ONLY=dock; GLASSY_ONLY_SET=1; shift ;;
     *) echo "unknown option: $1" >&2; exit 1 ;;
   esac
 done
@@ -53,7 +53,7 @@ if [ -z "$GLASSY_ONLY" ] && [ -n "$GLASSY_SKIP" ]; then
   export GLASSY_ONLY
 fi
 # Interactive menu: no flags + a real terminal -> choose by number.
-if [ -z "$GLASSY_ONLY" ] && [ -z "$GLASSY_SKIP" ] && [ "${GLASSY_RESET:-0}" != "1" ] && [ "${GLASSY_DOCK_STANDALONE:-0}" != "1" ] && [ -r /dev/tty ] && [ "${GLASSY_NO_MENU:-0}" != "1" ] && [ "${GLASSY_GET_DRY_RUN:-0}" = "0" ]; then
+if [ -z "$GLASSY_ONLY" ] && [ -z "$GLASSY_SKIP" ] && [ "${GLASSY_RESET:-0}" != "1" ] && [ "$GLASSY_ONLY" != "dock" ] && [ -r /dev/tty ] && [ "${GLASSY_NO_MENU:-0}" != "1" ] && [ "${GLASSY_GET_DRY_RUN:-0}" = "0" ]; then
   {
     B='\033[38;2;100;180;255m'; P='\033[38;2;180;120;255m'; D='\033[2m'; N='\033[0m'; W='\033[1m'
     printf "\n${P}╭──────────────────────────────────────────────╮${N}\n"
@@ -114,10 +114,9 @@ fi
 EXT_DEST="$HOME/.local/share/gnome-shell/extensions/$UUID"
 REPO_URL="https://github.com/ath1t/Glassy.git"
 REF="${GLASSY_REF:-main}"  # pin a release: GLASSY_REF=v2.2.0
-# --only dock alone also means Dash to Dock only, no Liquid Glass.
-[ "$GLASSY_ONLY" = "dock" ] && GLASSY_DOCK_STANDALONE=1
-if [ "${GLASSY_DOCK_STANDALONE:-0}" = "1" ] && [ "${GLASSY_GET_DRY_RUN:-0}" != "0" ]; then echo "[dry-run] would install Dash to Dock only"; exit 0; fi
-if [ "${GLASSY_DOCK_STANDALONE:-0}" = "1" ]; then
+# Single dock-only path: --only dock / --dock-only / menu 1.
+if [ "$GLASSY_ONLY" = "dock" ] && [ "${GLASSY_GET_DRY_RUN:-0}" != "0" ]; then echo "[dry-run] would install Dash to Dock only"; exit 0; fi
+if [ "$GLASSY_ONLY" = "dock" ]; then
   if [ -f "$DEST/presets/dock-standalone.sh" ]; then bash "$DEST/presets/dock-standalone.sh"
   else curl -fsSL "https://raw.githubusercontent.com/ath1t/Glassy/$REF/presets/dock-standalone.sh" | bash; fi
   exit $?
