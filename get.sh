@@ -19,6 +19,24 @@ while [ $# -gt 0 ]; do
   esac
 done
 export GLASSY_ONLY="${GLASSY_ONLY:-}" GLASSY_SKIP="${GLASSY_SKIP:-}"
+if [ -n "$GLASSY_ONLY" ] && [ -n "$GLASSY_SKIP" ]; then echo "use --only or --skip, not both" >&2; exit 1; fi
+# Validate --skip names too (aliases normalized).
+if [ -n "$GLASSY_SKIP" ]; then
+  NORM=""
+  OLDIFS="$IFS"; IFS=','
+  for c in $GLASSY_SKIP; do
+    case "$c" in
+      qs) c=quick-settings ;; topbar) c=menubar ;; buttons) c=traffic-lights ;;
+      osd) c=notifications ;; launcher) c=clock ;; glass) c=material ;;
+      accent|fonts) c=system ;;
+    esac
+    case " dock menubar quick-settings menus notifications traffic-lights lockscreen clock material system " in
+      *" $c "*) NORM="${NORM:+$NORM,}$c" ;;
+      *) echo "unknown component: $c" >&2; exit 1 ;;
+    esac
+  done
+  IFS="$OLDIFS"; GLASSY_SKIP="$NORM"; export GLASSY_SKIP
+fi
 # --skip = all components except the named ones.
 if [ -z "$GLASSY_ONLY" ] && [ -n "$GLASSY_SKIP" ]; then
   GLASSY_ONLY=""
@@ -233,12 +251,14 @@ check() { # label actual expected-substring
 if command -v gsettings >/dev/null 2>&1; then
   check "shell theme" "$(gsettings get org.gnome.shell.extensions.user-theme name 2>/dev/null || echo '?')" "''"
   check "gtk theme" "$(gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null || echo '?')" "Yaru"
-  check "icon theme" "$(gsettings get org.gnome.desktop.interface icon-theme 2>/dev/null || echo '?')" "blue"
-  check "accent" "$(gsettings get org.gnome.desktop.interface accent-color 2>/dev/null || echo '?')" "blue"
+  if [ -z "${GLASSY_ONLY:-}" ]; then
+    check "icon theme" "$(gsettings get org.gnome.desktop.interface icon-theme 2>/dev/null || echo '?')" "blue"
+    check "accent" "$(gsettings get org.gnome.desktop.interface accent-color 2>/dev/null || echo '?')" "blue"
+  fi
   check "extension enabled" "$(gsettings get org.gnome.shell enabled-extensions 2>/dev/null || echo '?')" "$UUID"
 fi
 [ -f "$EXT_DEST/metadata.json" ] && echo "✓ extension installed: $EXT_DEST" || echo "✗ extension missing"
-ls "$HOME/.local/share/glassy/"*preset* >/dev/null 2>&1 && echo "✓ macOS preset applied" || echo "✗ preset not applied"
+[ -n "${GLASSY_ONLY:-}" ] && echo "✓ components applied: $GLASSY_ONLY" || { ls "$HOME/.local/share/glassy/"*preset* >/dev/null 2>&1 && echo "✓ macOS preset applied" || echo "✗ preset not applied"; }
 echo "✨ Glassy installed. Tune it in the extension preferences (Effects page)."
 echo "First install on Wayland needs a log out/in before the Shell loads it."
 echo "Undo: bash $DEST/uninstall.sh"

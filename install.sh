@@ -12,6 +12,24 @@ while [ $# -gt 0 ]; do
   esac
 done
 export GLASSY_ONLY="${GLASSY_ONLY:-}" GLASSY_SKIP="${GLASSY_SKIP:-}"
+if [ -n "$GLASSY_ONLY" ] && [ -n "$GLASSY_SKIP" ]; then echo "use --only or --skip, not both" >&2; exit 1; fi
+# Validate --skip names too (aliases normalized).
+if [ -n "$GLASSY_SKIP" ]; then
+  NORM=""
+  OLDIFS="$IFS"; IFS=','
+  for c in $GLASSY_SKIP; do
+    case "$c" in
+      qs) c=quick-settings ;; topbar) c=menubar ;; buttons) c=traffic-lights ;;
+      osd) c=notifications ;; launcher) c=clock ;; glass) c=material ;;
+      accent|fonts) c=system ;;
+    esac
+    case " dock menubar quick-settings menus notifications traffic-lights lockscreen clock material system " in
+      *" $c "*) NORM="${NORM:+$NORM,}$c" ;;
+      *) echo "unknown component: $c" >&2; exit 1 ;;
+    esac
+  done
+  IFS="$OLDIFS"; GLASSY_SKIP="$NORM"; export GLASSY_SKIP
+fi
 # --skip = all components except the named ones.
 if [ -z "$GLASSY_ONLY" ] && [ -n "$GLASSY_SKIP" ]; then
   GLASSY_ONLY=""

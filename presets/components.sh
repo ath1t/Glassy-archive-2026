@@ -97,7 +97,7 @@ comp_traffic_lights() {
   for d in gtk-4.0 gtk-3.0; do
     mkdir -p "$HOME/.config/$d"
     css="$HOME/.config/$d/gtk.css"
-    if [ -f "$css" ] && ! grep -q 'glassy-traffic' "$css"; then
+    if [ -f "$css" ] && ! grep -q 'Glassy macOS traffic lights' "$css" && [ ! -f "$css.glassy-backup" ]; then
       cp "$css" "$css.glassy-backup" 2>/dev/null || true
     fi
     cp "$HERE/gtk-macos.css" "$css"
@@ -147,7 +147,7 @@ disable_comp() {
     dock) set_key enable-dock-glass false ;;
     menubar) set_key top-bar-style "'off'" ;;
     quick-settings) set_key enable-quick-settings-glass false ;;
-    menus) set_key enable-menu-glass false; set_key enable-desktop-menu-glass false ;;
+    menus) set_key enable-menu-glass false; set_key enable-desktop-menu-glass false; set_key enable-extra-menu-glass false; set_key enable-keyboard-menu-glass false; set_key enable-vitals-menu-glass false ;;
     notifications) set_key enable-notification-glass false; set_key enable-osd-glass false ;;
     clock) set_key enable-glass-clock false; set_key enable-launcher false ;;
     traffic-lights|lockscreen|material|system) : ;;
