@@ -1,19 +1,20 @@
 #!/usr/bin/env bash
-# Dash to Dock standalone (no Liquid Glass, no settings changes): install + enable only.
+# Dash to Dock standalone from ubuntu/dash-to-dock (no Liquid Glass, no settings).
 set -uo pipefail
 UUID="dash-to-dock@micxgx.gmail.com"
 DEST="$HOME/.local/share/gnome-shell/extensions/$UUID"
+SRC="https://github.com/ubuntu/dash-to-dock.git"
 if [ ! -d "$DEST" ]; then
   tmp="$(mktemp -d)"
-  url="https://extensions.gnome.org/extension-data/dash-to-dockmicxgx.gmail.com.v100.shell-extension.zip"
-  echo "downloading Dash to Dock..."
-  if command -v curl >/dev/null 2>&1; then curl -fsSL "$url" -o "$tmp/dock.zip" || { echo "download failed; install manually: https://extensions.gnome.org/extension/307/dash-to-dock/" >&2; exit 1; }
-  elif command -v wget >/dev/null 2>&1; then wget -q "$url" -O "$tmp/dock.zip" || { echo "download failed" >&2; exit 1; }
-  else echo "need curl or wget" >&2; exit 1; fi
-  mkdir -p "$DEST"
-  if command -v unzip >/dev/null 2>&1; then unzip -qo "$tmp/dock.zip" -d "$DEST"
-  else python3 -c 'import zipfile,sys; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$tmp/dock.zip" "$DEST"; fi
+  echo "downloading Dash to Dock from ubuntu/dash-to-dock..."
+  if command -v git >/dev/null 2>&1; then
+    git clone --depth 1 "$SRC" "$tmp/src" || { echo "clone failed: $SRC" >&2; exit 1; }
+    (cd "$tmp/src" && make install INSTALLBASE="$HOME/.local/share/gnome-shell/extensions") \
+      || { mkdir -p "$DEST"; cp -r "$tmp/src"/* "$DEST"/; }
+  else
+    echo "need git to install from $SRC" >&2; exit 1
+  fi
   rm -rf "$tmp"
 fi
 command -v gnome-extensions >/dev/null 2>&1 && gnome-extensions enable "$UUID" 2>/dev/null || true
-echo "✓ Dash to Dock installed (standalone, no Liquid Glass). Log out/in if not visible."
+echo "✓ Dash to Dock installed from ubuntu/dash-to-dock (standalone). Log out/in if not visible."
