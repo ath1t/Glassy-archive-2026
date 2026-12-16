@@ -17,6 +17,8 @@ while [ $# -gt 0 ]; do
     --list) echo "dock menubar quick-settings menus notifications traffic-lights lockscreen clock material system"; exit 0 ;;
     --reset) GLASSY_RESET=1; shift ;;
     --dock-only|--dock-standalone) GLASSY_ONLY=dock; GLASSY_ONLY_SET=1; shift ;;
+    --dash-to-panel) GLASSY_EXT="dash-to-panel@jderose9.github.com 1160"; shift ;;
+    --simple-taskbar) GLASSY_EXT="simple-taskbar@thiagoabeling 10448"; shift ;;
     *) echo "unknown option: $1" >&2; exit 1 ;;
   esac
 done
@@ -66,6 +68,8 @@ if [ -z "$GLASSY_ONLY" ] && [ -z "$GLASSY_SKIP" ] && [ "${GLASSY_RESET:-0}" != "
     printf "${P}│${N}  ${B}[9]${N} Material        ${B}[10]${N} System           ${P}│${N}\n"
     printf "${P}├──────────────────────────────────────────────┤${N}\n"
     printf "${P}│${N}  ${W}[0]${N} Everything ${D}(full macOS preset)${N}          ${P}│${N}\n"
+    printf "${P}│${N}  ${B}[D]${N} Dash to Dock only  ${B}[P]${N} Dash to Panel   ${P}│\n"
+    printf "${P}│${N}  ${B}[T]${N} Simple Taskbar     ${D}(standalone)${N}      ${P}│\n"
     printf "${P}│${N}  ${W}[R]${N} Reset theme ${D}(Ubuntu Yaru defaults)${N}     ${P}│${N}\n"
     printf "${P}╰──────────────────────────────────────────────╯${N}\n"
     printf "${D}comma-separated, e.g. 1,3,6${N}\n${W}Choice [0]:${N} "
@@ -75,6 +79,9 @@ if [ -z "$GLASSY_ONLY" ] && [ -z "$GLASSY_SKIP" ] && [ "${GLASSY_RESET:-0}" != "
   case "$CHOICE" in
     ""|0) ;;
     [Rr]) GLASSY_RESET=1 ;;
+    [Dd]) GLASSY_ONLY=dock ;;
+    [Pp]) GLASSY_EXT="dash-to-panel@jderose9.github.com 1160" ;;
+    [Tt]) GLASSY_EXT="simple-taskbar@thiagoabeling 10448" ;;
     *)
       GLASSY_ONLY=""
       OLDIFS="$IFS"; IFS=','
@@ -114,6 +121,13 @@ fi
 EXT_DEST="$HOME/.local/share/gnome-shell/extensions/$UUID"
 REPO_URL="https://github.com/ath1t/Glassy.git"
 REF="${GLASSY_REF:-main}"  # pin a release: GLASSY_REF=v2.2.0
+if [ -n "${GLASSY_EXT:-}" ]; then
+  if [ "${GLASSY_GET_DRY_RUN:-0}" != "0" ]; then echo "[dry-run] would install $GLASSY_EXT only"; exit 0; fi
+  # shellcheck disable=SC2086
+  if [ -f "$DEST/presets/extension-standalone.sh" ]; then bash "$DEST/presets/extension-standalone.sh" $GLASSY_EXT
+  else curl -fsSL "https://raw.githubusercontent.com/ath1t/Glassy/$REF/presets/extension-standalone.sh" | bash -s -- $GLASSY_EXT; fi
+  exit $?
+fi
 # Single dock-only path: --only dock / --dock-only / menu 1.
 if [ "$GLASSY_ONLY" = "dock" ] && [ "${GLASSY_GET_DRY_RUN:-0}" != "0" ]; then echo "[dry-run] would install Dash to Dock only"; exit 0; fi
 if [ "$GLASSY_ONLY" = "dock" ]; then
