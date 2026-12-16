@@ -36,7 +36,7 @@ bash ~/.local/share/glassy/repo/uninstall.sh
 ```
 
 This disables and removes the extension, clears preset markers, and
-resets the desktop theme to Ubuntu Yaru defaults. Log out and back in
+resets GNOME state via dconf (backed up first). Log out and back in
 if the Shell still shows glass. To reset only the theme (keep the
 extension installed), use `--reset` below.
 - To reset the desktop theme to Ubuntu Yaru defaults:
