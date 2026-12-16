@@ -12,12 +12,14 @@ set -euo pipefail
 # Modular install: --only dock,quick-settings / --skip system / --list
 while [ $# -gt 0 ]; do
   case "$1" in
-    --only) [ $# -ge 2 ] || { echo "--only needs a component list" >&2; exit 1; }; GLASSY_ONLY="$2"; shift 2 ;;
-    --skip) [ $# -ge 2 ] || { echo "--skip needs a component list" >&2; exit 1; }; GLASSY_SKIP="$2"; shift 2 ;;
+    --only) [ $# -ge 2 ] && [ -n "$2" ] || { echo "--only needs a component list" >&2; exit 1; }; GLASSY_ONLY="$2"; shift 2 ;;
+    --skip) [ $# -ge 2 ] && [ -n "$2" ] || { echo "--skip needs a component list" >&2; exit 1; }; GLASSY_SKIP="$2"; shift 2 ;;
     --list) echo "dock menubar quick-settings menus notifications traffic-lights lockscreen clock material system"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 1 ;;
   esac
 done
+GLASSY_ONLY="${GLASSY_ONLY:-}"; GLASSY_SKIP="${GLASSY_SKIP:-}"
+GLASSY_ONLY="${GLASSY_ONLY//[[:space:]]/}"; GLASSY_SKIP="${GLASSY_SKIP//[[:space:]]/}"
 export GLASSY_ONLY="${GLASSY_ONLY:-}" GLASSY_SKIP="${GLASSY_SKIP:-}"
 if [ -n "$GLASSY_ONLY" ] && [ -n "$GLASSY_SKIP" ]; then echo "use --only or --skip, not both" >&2; exit 1; fi
 # Validate --skip names too (aliases normalized).
@@ -249,8 +251,10 @@ check() { # label actual expected-substring
   case "$2" in *"$3"*) echo "✓ $1: $2" ;; *) echo "✗ $1: $2 (expected $3) - log out/in, then re-run" ;; esac
 }
 if command -v gsettings >/dev/null 2>&1; then
-  check "shell theme" "$(gsettings get org.gnome.shell.extensions.user-theme name 2>/dev/null || echo '?')" "''"
-  check "gtk theme" "$(gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null || echo '?')" "Yaru"
+  if [ -z "${GLASSY_ONLY:-}" ]; then
+    check "shell theme" "$(gsettings get org.gnome.shell.extensions.user-theme name 2>/dev/null || echo '?')" "''"
+    check "gtk theme" "$(gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null || echo '?')" "Yaru"
+  fi
   if [ -z "${GLASSY_ONLY:-}" ]; then
     check "icon theme" "$(gsettings get org.gnome.desktop.interface icon-theme 2>/dev/null || echo '?')" "blue"
     check "accent" "$(gsettings get org.gnome.desktop.interface accent-color 2>/dev/null || echo '?')" "blue"

@@ -78,6 +78,9 @@ comp_menus() {
   set_key panel-menu-tint-strength 0.10
   set_key panel-menu-blur-radius 10
   set_key enable-desktop-menu-glass true
+  set_key enable-extra-menu-glass true
+  set_key enable-keyboard-menu-glass true
+  set_key enable-vitals-menu-glass true
   set_key desktop-menu-corner-radius 12.0
 }
 comp_notifications() {
