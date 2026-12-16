@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Dash to Dock standalone (no Liquid Glass): install + macOS-style settings.
+# Dash to Dock standalone (no Liquid Glass, no settings changes): install + enable only.
 set -uo pipefail
 UUID="dash-to-dock@micxgx.gmail.com"
 DEST="$HOME/.local/share/gnome-shell/extensions/$UUID"
@@ -16,11 +16,4 @@ if [ ! -d "$DEST" ]; then
   rm -rf "$tmp"
 fi
 command -v gnome-extensions >/dev/null 2>&1 && gnome-extensions enable "$UUID" 2>/dev/null || true
-export GSETTINGS_SCHEMA_DIR="$DEST/schemas${GSETTINGS_SCHEMA_DIR:+:$GSETTINGS_SCHEMA_DIR}"
-D=org.gnome.shell.extensions.dash-to-dock
-gsettings set $D dock-position BOTTOM 2>/dev/null || true
-gsettings set $D extend-height false 2>/dev/null || true
-gsettings set $D dash-max-icon-size 44 2>/dev/null || true
-gsettings set $D custom-theme-shrink true 2>/dev/null || true
-gsettings set $D running-indicator-style DOTS 2>/dev/null || true
 echo "✓ Dash to Dock installed (standalone, no Liquid Glass). Log out/in if not visible."
