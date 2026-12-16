@@ -15,6 +15,7 @@ while [ $# -gt 0 ]; do
     --only) [ $# -ge 2 ] && [ -n "$2" ] || { echo "--only needs a component list" >&2; exit 1; }; GLASSY_ONLY="$2"; shift 2 ;;
     --skip) [ $# -ge 2 ] && [ -n "$2" ] || { echo "--skip needs a component list" >&2; exit 1; }; GLASSY_SKIP="$2"; shift 2 ;;
     --list) echo "dock menubar quick-settings menus notifications traffic-lights lockscreen clock material system"; exit 0 ;;
+    --reset) GLASSY_RESET=1; shift ;;
     *) echo "unknown option: $1" >&2; exit 1 ;;
   esac
 done
@@ -238,6 +239,11 @@ if { [ -z "${GLASSY_ONLY:-}" ] || case ",$GLASSY_ONLY," in *,system,*|*,traffic-
   done
 fi
 
+if [ "${GLASSY_RESET:-0}" = "1" ]; then
+  bash "$DEST/reset.sh" || true
+  echo "Reset done. Re-run without --reset to install Glassy."
+  exit 0
+fi
 # macOS preset defaults (once; GLASSY_PRESET=none skips).
 if [ -n "${GLASSY_ONLY:-}" ]; then
   bash "$DEST/presets/components.sh" "$GLASSY_ONLY" || true

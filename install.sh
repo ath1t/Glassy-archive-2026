@@ -8,6 +8,7 @@ while [ $# -gt 0 ]; do
     --only) [ $# -ge 2 ] && [ -n "$2" ] || { echo "--only needs a component list" >&2; exit 1; }; GLASSY_ONLY="$2"; shift 2 ;;
     --skip) [ $# -ge 2 ] && [ -n "$2" ] || { echo "--skip needs a component list" >&2; exit 1; }; GLASSY_SKIP="$2"; shift 2 ;;
     --list) echo "dock menubar quick-settings menus notifications traffic-lights lockscreen clock material system"; exit 0 ;;
+    --reset) GLASSY_RESET=1; shift ;;
     *) echo "unknown option: $1" >&2; exit 1 ;;
   esac
 done
@@ -60,6 +61,10 @@ if command -v gnome-shell >/dev/null 2>&1; then
   if [ -n "$SHELL_MAJOR" ] && { [ "$SHELL_MAJOR" -lt 46 ] || [ "$SHELL_MAJOR" -gt 51 ]; }; then
     echo "Glassy needs GNOME Shell 46-51; found $SHELL_MAJOR. Aborting." >&2; exit 1
   fi
+fi
+if [ "${GLASSY_RESET:-0}" = "1" ]; then
+  bash "$(dirname "$0")/reset.sh" || true
+  exit 0
 fi
 mkdir -p "$(dirname "$EXT_DEST")"
 rm -rf "$EXT_DEST"
