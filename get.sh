@@ -16,6 +16,7 @@ while [ $# -gt 0 ]; do
     --skip) [ $# -ge 2 ] && [ -n "$2" ] || { echo "--skip needs a component list" >&2; exit 1; }; GLASSY_SKIP="$2"; GLASSY_SKIP_SET=1; shift 2 ;;
     --list) echo "dock menubar quick-settings menus notifications traffic-lights lockscreen clock material system"; exit 0 ;;
     --reset) GLASSY_RESET=1; shift ;;
+    --dock-only|--dock-standalone) GLASSY_DOCK_STANDALONE=1; shift ;;
     *) echo "unknown option: $1" >&2; exit 1 ;;
   esac
 done
@@ -113,6 +114,11 @@ fi
 EXT_DEST="$HOME/.local/share/gnome-shell/extensions/$UUID"
 REPO_URL="https://github.com/ath1t/Glassy.git"
 REF="${GLASSY_REF:-main}"  # pin a release: GLASSY_REF=v2.2.0
+if [ "${GLASSY_DOCK_STANDALONE:-0}" = "1" ]; then
+  if [ -f "$DEST/presets/dock-standalone.sh" ]; then bash "$DEST/presets/dock-standalone.sh"
+  else curl -fsSL "https://raw.githubusercontent.com/ath1t/Glassy/$REF/presets/dock-standalone.sh" | bash; fi
+  exit $?
+fi
 # Reset-only: use local copy if present, no download/install first.
 if [ "${GLASSY_RESET:-0}" = "1" ] && [ "${GLASSY_GET_DRY_RUN:-0}" = "0" ]; then
   # Fresh reset first; local copy only as offline fallback.
