@@ -53,7 +53,7 @@ if [ -z "$GLASSY_ONLY" ] && [ -n "$GLASSY_SKIP" ]; then
   export GLASSY_ONLY
 fi
 # Interactive menu: no flags + a real terminal -> choose by number.
-if [ -z "$GLASSY_ONLY" ] && [ -z "$GLASSY_SKIP" ] && [ "${GLASSY_RESET:-0}" != "1" ] && [ -r /dev/tty ] && [ "${GLASSY_NO_MENU:-0}" != "1" ] && [ "${GLASSY_GET_DRY_RUN:-0}" = "0" ]; then
+if [ -z "$GLASSY_ONLY" ] && [ -z "$GLASSY_SKIP" ] && [ "${GLASSY_RESET:-0}" != "1" ] && [ "${GLASSY_DOCK_STANDALONE:-0}" != "1" ] && [ -r /dev/tty ] && [ "${GLASSY_NO_MENU:-0}" != "1" ] && [ "${GLASSY_GET_DRY_RUN:-0}" = "0" ]; then
   {
     B='\033[38;2;100;180;255m'; P='\033[38;2;180;120;255m'; D='\033[2m'; N='\033[0m'; W='\033[1m'
     printf "\n${P}╭──────────────────────────────────────────────╮${N}\n"
