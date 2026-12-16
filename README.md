@@ -30,6 +30,9 @@ curl -fsSL https://raw.githubusercontent.com/ath1t/Glassy/main/get.sh | bash
   immediately.
 - To skip the preset: `GLASSY_PRESET=none` before the command above.
 - To uninstall: `bash ~/.local/share/glassy/repo/uninstall.sh`
+- To reset the desktop theme to Ubuntu Yaru defaults:
+  `bash ~/.local/share/glassy/repo/reset.sh` (GTK overrides are backed
+  up first, and your original CSS is restored when Glassy saved one)
 
 Manual installation from a clone is also supported:
 
