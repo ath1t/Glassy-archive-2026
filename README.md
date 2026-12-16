@@ -1,6 +1,6 @@
 # Glassy
 
-**Liquid Glass for GNOME Shell (v2.4.0), with a complete macOS-inspired preset and one-line installation.**
+**Liquid Glass for GNOME Shell (v2.5.0), with a complete macOS-inspired preset and one-line installation.**
 
 [![Release](https://img.shields.io/github/v/release/ath1t/Glassy)](https://github.com/ath1t/Glassy/releases)
 [![GNOME Shell](https://img.shields.io/badge/GNOME%20Shell-46--51-blue)](https://www.gnome.org/)
