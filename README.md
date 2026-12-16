@@ -1,6 +1,6 @@
 # Glassy
 
-**Liquid Glass for GNOME Shell (v2.5.0), with a complete macOS-inspired preset and one-line installation.**
+**Liquid Glass for GNOME Shell (v2.6.0), with a complete macOS-inspired preset and one-line installation.**
 
 [![Release](https://img.shields.io/github/v/release/ath1t/Glassy)](https://github.com/ath1t/Glassy/releases)
 [![GNOME Shell](https://img.shields.io/badge/GNOME%20Shell-46--51-blue)](https://www.gnome.org/)
@@ -29,6 +29,12 @@ curl -fsSL https://raw.githubusercontent.com/ath1t/Glassy/main/get.sh | bash
 - On Wayland, log out and back in if the effect does not appear
   immediately.
 - To skip the preset: `GLASSY_PRESET=none` before the command above.
+Dash to Dock only (no Liquid Glass, no settings changes):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ath1t/Glassy/main/get.sh | bash -s -- --dock-only
+```
+
 ### Uninstall
 
 ```bash
