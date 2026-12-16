@@ -56,7 +56,7 @@ if [ -z "$GLASSY_ONLY" ] && [ -z "$GLASSY_SKIP" ] && [ "${GLASSY_RESET:-0}" != "
   {
     B='\033[38;2;100;180;255m'; P='\033[38;2;180;120;255m'; D='\033[2m'; N='\033[0m'; W='\033[1m'
     printf "\n${P}╭──────────────────────────────────────────────╮${N}\n"
-    printf "${P}│${N}  ${W}🪟 Glassy installer${N}  ${D}choose components${N}      ${P}│${N}\n"
+    printf "${P}│${N}  ${W}Glassy installer${N}  ${D}choose components${N}      ${P}│${N}\n"
     printf "${P}├──────────────────────────────────────────────┤${N}\n"
     printf "${P}│${N}  ${B}[1]${N} Dock            ${B}[2]${N} Menu bar          ${P}│${N}\n"
     printf "${P}│${N}  ${B}[3]${N} Quick Settings  ${B}[4]${N} Menus             ${P}│${N}\n"
@@ -136,31 +136,13 @@ if [ -t 1 ] && [ -z "${NO_COLOR:-}" ] && [ "${TERM:-dumb}" != "dumb" ] \
 fi
 banner() {
   if [ "$ANIMATED" -eq 1 ]; then
-    local art=(
-'   ██████╗ ██╗      █████╗ ███████╗███████╗██╗   ██╗'
-'  ██╔════╝ ██║     ██╔══██╗██╔════╝██╔════╝╚██╗ ██╔╝'
-'  ██║  ███╗██║     ███████║███████╗███████╗ ╚████╔╝ '
-'  ██║   ██║██║     ██╔══██║╚════██║╚════██║  ╚██╔╝  '
-'  ╚██████╔╝███████╗██║  ██║███████║███████║   ██║   '
-'   ╚═════╝ ╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝   ╚═╝   '
-    )
-    local colors=('100;180;255' '110;170;255' '130;160;255' '150;140;255' '170;125;255' '190;110;255')
-    local i
-    for i in "${!art[@]}"; do
-      printf '\033[1m\033[38;2;%sm%s\033[0m\n' "${colors[$i]}" "${art[$i]}"
-      sleep 0.05
-    done
-    printf '\033[2m        🪟 Liquid Glass for GNOME Shell ✨\033[0m\n\n'
+    printf '\033[1mGlassy\033[0m \033[2m— Liquid Glass for GNOME Shell\033[0m\n'
+    printf '\033[2m────────────────────────────────────────\033[0m\n\n'
   else
     echo "Glassy - Liquid Glass for GNOME Shell"
   fi
 }
-celebrate() {
-  [ "$ANIMATED" -eq 1 ] || return 0
-  local bits='✨💎🪟🌈⭐' i
-  for ((i=0;i<5;i++)); do printf '%s ' "${bits:i:1}"; sleep 0.08; done
-  printf '\n'
-}
+celebrate() { return 0; }
 spinner() { # label command...
   local label="$1"; shift
   if [ "$ANIMATED" -eq 1 ]; then
@@ -364,6 +346,6 @@ if command -v gsettings >/dev/null 2>&1; then
 fi
 [ -f "$EXT_DEST/metadata.json" ] && echo "✓ extension installed: $EXT_DEST" || echo "✗ extension missing"
 [ -n "${GLASSY_ONLY:-}" ] && echo "✓ components applied: $GLASSY_ONLY" || { ls "$HOME/.local/share/glassy/"*preset* >/dev/null 2>&1 && echo "✓ macOS preset applied" || echo "✗ preset not applied"; }
-celebrate; echo "✨ Glassy installed. Tune it in the extension preferences (Effects page)."
+celebrate; echo "Glassy installed. Tune it in the extension preferences (Effects page)."
 echo "First install on Wayland needs a log out/in before the Shell loads it."
 echo "Undo: bash $DEST/uninstall.sh"
