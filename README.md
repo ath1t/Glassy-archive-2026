@@ -29,7 +29,16 @@ curl -fsSL https://raw.githubusercontent.com/ath1t/Glassy/main/get.sh | bash
 - On Wayland, log out and back in if the effect does not appear
   immediately.
 - To skip the preset: `GLASSY_PRESET=none` before the command above.
-- To uninstall: `bash ~/.local/share/glassy/repo/uninstall.sh`
+### Uninstall
+
+```bash
+bash ~/.local/share/glassy/repo/uninstall.sh
+```
+
+This disables and removes the extension, clears preset markers, and
+resets the desktop theme to Ubuntu Yaru defaults. Log out and back in
+if the Shell still shows glass. To reset only the theme (keep the
+extension installed), use `--reset` below.
 - To reset the desktop theme to Ubuntu Yaru defaults:
   `bash ~/.local/share/glassy/repo/reset.sh` (GTK overrides are backed
   up first, and your original CSS is restored when Glassy saved one)
