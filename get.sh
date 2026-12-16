@@ -129,12 +129,34 @@ if [ -t 1 ] && [ -z "${NO_COLOR:-}" ] && [ "${TERM:-dumb}" != "dumb" ] \
 fi
 banner() {
   if [ "$ANIMATED" -eq 1 ]; then
-    for f in G Gl Gla Glas Glass Glassy "Glassy ✨"; do
-      printf '\r\033[1m\033[38;5;81m%s\033[0m\033[K' "$f"; sleep 0.05
+    local colors=(81 75 69 63 99 141 177)
+    local frames=("G" "Gl" "Gla" "Glas" "Glass" "Glassy" "Glassy ✨")
+    local i
+    for i in "${!frames[@]}"; do
+      printf '\r\033[1m\033[38;5;%sm%s\033[0m\033[K' "${colors[$i]}" "${frames[$i]}"
+      sleep 0.06
     done
-    printf '\n\033[2m Liquid Glass for GNOME Shell\033[0m\n\n'
+    printf '\n\033[38;5;141m╭────────────────────────────────────────╮\033[0m\n'
+    printf '\033[38;5;141m│\033[0m  \033[1mLiquid Glass for GNOME Shell\033[0m        \033[38;5;141m│\033[0m\n'
+    printf '\033[38;5;141m│\033[0m  \033[2mmacOS taste · one-line install\033[0m       \033[38;5;141m│\033[0m\n'
+    printf '\033[38;5;141m╰────────────────────────────────────────╯\033[0m\n\n'
   else
     echo "Glassy - Liquid Glass for GNOME Shell"
+  fi
+}
+spinner() { # label command...
+  local label="$1"; shift
+  if [ "$ANIMATED" -eq 1 ]; then
+    "$@" & local pid=$! frames='⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏' i=0
+    while kill -0 "$pid" 2>/dev/null; do
+      printf '\r\033[38;5;81m%s\033[0m %s\033[K' "${frames:i%10:1}" "$label"
+      i=$((i+1)); sleep 0.08
+    done
+    wait "$pid"; local rc=$?
+    printf '\r\033[38;5;42m✓\033[0m %s\033[K\n' "$label"
+    return $rc
+  else
+    echo "$label"; "$@"
   fi
 }
 progress() { # percent label
@@ -144,7 +166,7 @@ progress() { # percent label
   for ((i = 0; i < width; i++)); do
     if [ "$i" -lt "$filled" ]; then bar="${bar}█"; else bar="${bar}░"; fi
   done
-  printf '\r\033[38;5;81m%s\033[0m %3d%% %s\033[K' "$bar" "$pct" "$2"
+  printf '\r\033[38;5;81m%s\033[38;5;141m%s\033[0m %3d%% %s\033[K' "${bar:0:filled}" "${bar:filled}" "$pct" "$2"
   [ "$pct" -ge 100 ] && printf '\n'
   return 0
 }
