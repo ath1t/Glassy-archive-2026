@@ -120,20 +120,20 @@ if [ -d "$DEST/.git" ] && command -v git >/dev/null 2>&1; then
 fi
 EXT_DEST="$HOME/.local/share/gnome-shell/extensions/$UUID"
 REPO_URL="https://github.com/ath1t/Glassy.git"
-REF="${GLASSY_REF:-main}"  # pin a release: GLASSY_REF=v2.2.0
+REF="${GLASSY_REF:-main}"  # pin a release: GLASSY_REF=v2.9.0
 if [ -n "${GLASSY_EXT:-}" ]; then
   if [ "${GLASSY_GET_DRY_RUN:-0}" != "0" ]; then echo "[dry-run] would install $GLASSY_EXT only"; exit 0; fi
   # shellcheck disable=SC2086
-  if [ -f "$DEST/presets/extension-standalone.sh" ]; then bash "$DEST/presets/extension-standalone.sh" $GLASSY_EXT
-  else curl -fsSL "https://raw.githubusercontent.com/ath1t/Glassy/$REF/presets/extension-standalone.sh" | bash -s -- $GLASSY_EXT; fi
-  exit $?
+  if command -v curl >/dev/null 2>&1 && curl -fsSL "https://raw.githubusercontent.com/ath1t/Glassy/$REF/presets/extension-standalone.sh" | bash -s -- $GLASSY_EXT; then exit 0
+  elif [ -f "$DEST/presets/extension-standalone.sh" ]; then echo "fresh fetch failed, using local copy" >&2; bash "$DEST/presets/extension-standalone.sh" $GLASSY_EXT; exit $?
+  else echo "could not fetch extension-standalone.sh" >&2; exit 1; fi
 fi
 # Single dock-only path: --only dock / --dock-only / menu 1.
 if [ "$GLASSY_ONLY" = "dock" ] && [ "${GLASSY_GET_DRY_RUN:-0}" != "0" ]; then echo "[dry-run] would install Dash to Dock only"; exit 0; fi
 if [ "$GLASSY_ONLY" = "dock" ]; then
-  if [ -f "$DEST/presets/dock-standalone.sh" ]; then bash "$DEST/presets/dock-standalone.sh"
-  else curl -fsSL "https://raw.githubusercontent.com/ath1t/Glassy/$REF/presets/dock-standalone.sh" | bash; fi
-  exit $?
+  if command -v curl >/dev/null 2>&1 && curl -fsSL "https://raw.githubusercontent.com/ath1t/Glassy/$REF/presets/dock-standalone.sh" | bash; then exit 0
+  elif [ -f "$DEST/presets/dock-standalone.sh" ]; then echo "fresh fetch failed, using local copy" >&2; bash "$DEST/presets/dock-standalone.sh"; exit $?
+  else echo "could not fetch dock-standalone.sh" >&2; exit 1; fi
 fi
 # Reset-only: use local copy if present, no download/install first.
 if [ "${GLASSY_RESET:-0}" = "1" ] && [ "${GLASSY_GET_DRY_RUN:-0}" = "0" ]; then
@@ -143,7 +143,7 @@ if [ "${GLASSY_RESET:-0}" = "1" ] && [ "${GLASSY_GET_DRY_RUN:-0}" = "0" ]; then
   elif command -v wget >/dev/null 2>&1 && wget -qO- "https://raw.githubusercontent.com/ath1t/Glassy/$REF/reset.sh" | bash; then
     :
   elif [ -f "$DEST/reset.sh" ]; then
-    bash "$DEST/reset.sh"
+    bash "$DEST/reset.sh" || { echo "Reset failed." >&2; exit 1; }
   else
     echo "Need curl or wget for --reset." >&2; exit 1
   fi
@@ -219,7 +219,7 @@ clone_fresh() {
     exit 1
   fi
   rm -rf "$DEST"
-  git clone --depth 1 -q "$REPO_URL" "$DEST"
+  git clone --depth 1 --branch "$REF" -q "$REPO_URL" "$DEST"
 }
 download() {
   mkdir -p "$(dirname "$DEST")"
@@ -227,7 +227,7 @@ download() {
     if [ -d "$DEST/.git" ]; then
       # Hard-sync to upstream main: survives history rewrites / repo
       # replacement, where pull --ff-only fails on diverging branches.
-      if ! { git -C "$DEST" fetch -q --depth 1 origin main \
+      if ! { git -C "$DEST" fetch -q --depth 1 origin "$REF" \
              && git -C "$DEST" reset -q --hard FETCH_HEAD \
              && git -C "$DEST" clean -qfd; }; then
         fix "stale or diverged local copy, re-cloning"
@@ -251,7 +251,9 @@ download() {
       echo "$DEST exists and is not a Glassy checkout. Move it aside or set GLASSY_HOME." >&2
       exit 1
     fi
-    rm -rf "$DEST"; mv "$tmp/Glassy-main" "$DEST"; rm -rf "$tmp"
+    top="$(tar -tzf "$tarball" | head -1 | cut -d/ -f1)"
+    [ -n "$top" ] && [ -d "$tmp/$top" ] || { echo "unexpected tarball layout" >&2; exit 1; }
+    rm -rf "$DEST"; mv "$tmp/$top" "$DEST"; rm -rf "$tmp"
   fi
 }
 healthy() { # downloaded tree actually contains the extension
@@ -339,15 +341,15 @@ if { [ -z "${GLASSY_ONLY:-}" ] || case ",$GLASSY_ONLY," in *,system,*|*,traffic-
 fi
 
 if [ "${GLASSY_RESET:-0}" = "1" ]; then
-  bash "$DEST/reset.sh" || true
-  echo "Reset done. Re-run without --reset to install Glassy."
-  exit 0
+  if bash "$DEST/reset.sh"; then echo "Reset done. Re-run without --reset to install Glassy."; exit 0
+  else echo "Reset failed." >&2; exit 1; fi
 fi
 # macOS preset defaults (once; GLASSY_PRESET=none skips).
+FAILED=0
 if [ -n "${GLASSY_ONLY:-}" ]; then
-  bash "$DEST/presets/components.sh" "$GLASSY_ONLY" || true
+  bash "$DEST/presets/components.sh" "$GLASSY_ONLY" || FAILED=1
 elif [ "${GLASSY_PRESET:-macos}" = "macos" ] && [ -f "$DEST/presets/macos.sh" ]; then
-  bash "$DEST/presets/macos.sh" || true
+  bash "$DEST/presets/macos.sh" || FAILED=1
 fi
 progress 100 "done"
 # Auto-fix check: verify the fixes actually stuck.
@@ -368,6 +370,7 @@ if command -v gsettings >/dev/null 2>&1; then
 fi
 [ -f "$EXT_DEST/metadata.json" ] && echo "✓ extension installed: $EXT_DEST" || echo "✗ extension missing"
 [ -n "${GLASSY_ONLY:-}" ] && echo "✓ components applied: $GLASSY_ONLY" || { ls "$HOME/.local/share/glassy/"*preset* >/dev/null 2>&1 && echo "✓ macOS preset applied" || echo "✗ preset not applied"; }
+if [ "${FAILED:-0}" -ne 0 ]; then echo "Glassy finished with errors: preset/components failed. Re-run to retry." >&2; exit 1; fi
 celebrate; echo "Glassy installed. Tune it in the extension preferences (Effects page)."
 echo "First install on Wayland needs a log out/in before the Shell loads it."
 echo "Undo: bash $DEST/uninstall.sh"

@@ -23,7 +23,7 @@ curl -fsSL https://raw.githubusercontent.com/ath1t/Glassy/main/get.sh | bash
 
 - No root access and no package manager required; everything installs
   into your user profile.
-- The installer verifies the download, repairs stale or incomplete
+- The installer checks the download is complete, repairs stale or incomplete
   clones automatically, enables the extension, applies the macOS preset
   once, and prints a verification report.
 - On Wayland, log out and back in if the effect does not appear

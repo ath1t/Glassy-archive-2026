@@ -69,7 +69,7 @@ if command -v gnome-shell >/dev/null 2>&1; then
   fi
 fi
 if [ "${GLASSY_RESET:-0}" = "1" ]; then
-  bash "$(dirname "$0")/reset.sh" || true
+  bash "$(dirname "$0")/reset.sh" || { echo "Reset failed." >&2; exit 1; }
   exit 0
 fi
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -87,10 +87,12 @@ fi
 if command -v gnome-extensions >/dev/null 2>&1; then
   gnome-extensions enable "$UUID" 2>/dev/null || true
 fi
+FAILED=0
 if [ -n "${GLASSY_ONLY:-}" ]; then
-  bash "$(dirname "$0")/presets/components.sh" "$GLASSY_ONLY" || true
+  bash "$(dirname "$0")/presets/components.sh" "$GLASSY_ONLY" || FAILED=1
 elif [ "${GLASSY_PRESET:-macos}" = "macos" ]; then
-  bash "$(dirname "$0")/presets/macos.sh" || true
+  bash "$(dirname "$0")/presets/macos.sh" || FAILED=1
 fi
+if [ "$FAILED" -ne 0 ]; then echo "Glassy finished with errors: preset/components failed." >&2; exit 1; fi
 echo "✨ Glassy installed. Log out/in on Wayland if it does not appear."
 echo "Undo: bash uninstall.sh"
