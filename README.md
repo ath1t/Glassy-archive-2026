@@ -111,6 +111,11 @@ Design references and parameter rationale are documented in
 [docs/MACOS-REFERENCE.md](docs/MACOS-REFERENCE.md) and
 [docs/KYANT-REFRACTION.md](docs/KYANT-REFRACTION.md).
 
+## Roadmap
+
+Current state, open issues, and planned versions are tracked in
+[ROADMAP.md](ROADMAP.md).
+
 ## Credits and license
 
 Glassy is Thio's project. The Liquid Glass shader extension at its core
