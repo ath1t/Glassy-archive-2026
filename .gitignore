@@ -21,3 +21,6 @@ tools/icon-sheet/out/
 .idea/
 liquid-glass@thinkingcoding1231.gmail.com/resources.gresource
 liquid-glass@thinkingcoding1231.gmail.com/schemas/gschemas.compiled
+
+dist/
+glassy-cli/target/
