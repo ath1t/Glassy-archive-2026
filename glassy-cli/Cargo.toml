@@ -1,0 +1,8 @@
+[package]
+name = "glassy"
+version = "3.0.0-alpha.1"
+edition = "2021"
+description = "Glassy installer CLI - Liquid Glass for GNOME Shell"
+license = "MIT"
+
+[dependencies]
