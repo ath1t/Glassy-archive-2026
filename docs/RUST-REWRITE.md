@@ -44,3 +44,6 @@ glassy (single binary, no runtime deps)
 - Binary distribution trust: publish sha256 + GitHub release assets.
 - gsettings/dconf via CLI subprocess (no unstable bindings).
 - Device confirmation still required per phase (pushed ≠ confirmed).
+
+Clock: bundled fonts missing in repo; preset keeps glass clock off,
+system clock is fallback until fonts are bundled with license.
