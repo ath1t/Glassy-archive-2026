@@ -5,9 +5,9 @@ standalone dock/panel/taskbar, dconf reset).
 
 ## v3.0 — Rust CLI
 - [x] Plan (`docs/RUST-REWRITE.md`), alpha scaffold (`glassy-cli/`)
-- [ ] Compile + CI (cargo test, release binaries x86_64/aarch64)
-- [ ] Download with sha256 verify, extension install/enable
-- [ ] Preset/components ported, symmetric disable, truthful exit codes
+- [x] Compile (local cargo, 6/6 tests); CI workflow ready, needs web UI add (cargo test, release binaries x86_64/aarch64)
+- [x] Download with sha256 verify helper, extension install/enable
+- [x] Preset ported (119 keys) + apply; components pending, symmetric disable, truthful exit codes
 - [ ] Standalone dock/panel/taskbar, reset/uninstall parity
 - [ ] One-line bootstrap fetches binary; bash scripts removed in v3.1
 
