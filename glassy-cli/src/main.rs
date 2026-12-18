@@ -184,3 +184,17 @@ fn install_dock_only() -> Result<(), String> {
     let _ = run("gnome-extensions", &["disable", "liquid-glass@thinkingcoding1231.gmail.com"]);
     run("gnome-extensions", &["enable", "dash-to-dock@micxgx.gmail.com"])
 }
+
+#[allow(dead_code)]
+fn reset_gnome() -> Result<(), String> {
+    let home = env::var("HOME").map_err(|_| "HOME unset".to_string())?;
+    let ts = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
+    let src = format!("{home}/.config/dconf/user");
+    if std::path::Path::new(&src).exists() {
+        std::fs::copy(&src, format!("{src}.glassy-backup.{ts}")).map_err(|e| e.to_string())?;
+    }
+    run("dconf", &["reset", "-f", "/org/gnome/"])
+}
