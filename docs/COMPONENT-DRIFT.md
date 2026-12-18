@@ -1,0 +1,55 @@
+# Component drift
+
+Preset keys not set by any component (51):
+
+- `$k-animation-interval-ms`
+- `$k-spring-damping`
+- `$k-spring-mass`
+- `$k-spring-stiffness`
+- `application-corner-radius`
+- `blur-my-shell-popup-blur`
+- `desktop-menu-blur-radius`
+- `enable-blur-my-shell`
+- `enable-menu-animation`
+- `enable-panel-menu-animation`
+- `glass-ao-intensity`
+- `glass-edge-smoothing`
+- `glass-ior`
+- `glass-light-angle-deg`
+- `glass-max-z`
+- `glass-rim-directional-power`
+- `glass-rim-power`
+- `glass-shininess`
+- `menu-grow-from-button`
+- `menu-outline-color`
+- `menu-outline-enabled`
+- `menu-outline-width`
+- `menu-saturation`
+- `menu-spring-damping`
+- `menu-spring-stiffness`
+- `menu-y-offset`
+- `panel-menu-grow-from-button`
+- `panel-menu-outline-color`
+- `panel-menu-outline-enabled`
+- `panel-menu-outline-width`
+- `panel-menu-spring-damping`
+- `panel-menu-spring-stiffness`
+- `panel-menu-x-offset`
+- `panel-menu-y-offset`
+- `quick-settings-animation-interval-ms`
+- `quick-settings-brightness`
+- `quick-settings-corner-radius`
+- `quick-settings-glass-expand`
+- `quick-settings-outline-enabled`
+- `quick-settings-saturation`
+- `quick-settings-spring-damping`
+- `quick-settings-spring-mass`
+- `quick-settings-spring-stiffness`
+- `quick-settings-toggle-animation`
+- `quick-settings-x-offset`
+- `quick-settings-y-offset`
+- `shadow-intensity`
+- `shadow-radius`
+- `top-bar-menus-grow`
+- `top-bar-notifications-grow`
+- `top-bar-osd-grow`

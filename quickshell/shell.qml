@@ -87,3 +87,13 @@ Scope {
         }
     }
 }
+// Notifications + lock placeholders (glass cards, hidden by default).
+Scope {
+    PanelWindow {
+        anchors { top: true; right: true }
+        implicitWidth: 344; implicitHeight: 80; color: "transparent"; visible: false
+        Rectangle { anchors.fill: parent; anchors.margins: 8; radius: 20
+            color: Qt.rgba(1,1,1,0.16); border.color: Qt.rgba(1,1,1,0.35)
+            Text { anchors.centerIn: parent; text: "Notification"; color: "white" } }
+    }
+}
