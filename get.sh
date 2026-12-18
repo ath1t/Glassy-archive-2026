@@ -60,7 +60,8 @@ if [ -z "$GLASSY_ONLY" ] && [ -z "$GLASSY_SKIP" ] && [ "${GLASSY_RESET:-0}" != "
   {
     B='\033[38;2;100;180;255m'; P='\033[38;2;180;120;255m'; D='\033[2m'; N='\033[0m'; W='\033[1m'
     printf "\n${P}╭──────────────────────────────────────────────╮${N}\n"
-    printf "${P}│${N}  ${W}Glassy installer${N}  ${D}choose components${N}      ${P}│${N}\n"
+    printf "${P}│${N}  ${W}Glassy${N}  ${D}Liquid Glass for GNOME${N}       ${P}│${N}\n"
+    printf "${P}│${N}  ${D}Wayland · press 0 for full macOS preset${N}   ${P}│${N}\n"
     printf "${P}├──────────────────────────────────────────────┤${N}\n"
     printf "${P}│${N}  ${B}[1]${N} Dock            ${B}[2]${N} Menu bar          ${P}│${N}\n"
     printf "${P}│${N}  ${B}[3]${N} Quick Settings  ${B}[4]${N} Menus             ${P}│${N}\n"
@@ -69,11 +70,11 @@ if [ -z "$GLASSY_ONLY" ] && [ -z "$GLASSY_SKIP" ] && [ "${GLASSY_RESET:-0}" != "
     printf "${P}│${N}  ${B}[9]${N} Material        ${B}[10]${N} System           ${P}│${N}\n"
     printf "${P}├──────────────────────────────────────────────┤${N}\n"
     printf "${P}│${N}  ${W}[0]${N} Everything ${D}(full macOS preset)${N}          ${P}│${N}\n"
-    printf "${P}│${N}  ${B}[D]${N} Dash to Dock only  ${B}[P]${N} Dash to Panel   ${P}│\n"
+    printf "${P}│${N}  ${B}[D]${N} Dash to Dock only  ${B}[P]${N} Dash to Panel   ${P}│${N}\n"
     printf "${P}│${N}  ${B}[T]${N} Simple Taskbar     ${D}(standalone)${N}      ${P}│\n"
     printf "${P}│${N}  ${W}[R]${N} Reset theme ${D}(Ubuntu Yaru defaults)${N}     ${P}│${N}\n"
     printf "${P}╰──────────────────────────────────────────────╯${N}\n"
-    printf "${D}comma-separated, e.g. 1,3,6${N}\n${W}Choice [0]:${N} "
+    printf "${D}preview: GLASSY_GET_DRY_RUN=1 · e.g. 1,3,6${N}\n${W}Choice [0]:${N} "
   } > /dev/tty
   read -r CHOICE < /dev/tty || { echo "aborted" >&2; exit 1; }
   CHOICE="${CHOICE//[[:space:]]/}"
