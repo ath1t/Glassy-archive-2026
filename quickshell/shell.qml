@@ -69,3 +69,21 @@ Scope {
         }
     }
 }
+// Launcher placeholder: centered glass card (toggle via IPC later).
+Scope {
+    PanelWindow {
+        anchors { top: true }
+        implicitWidth: 520
+        implicitHeight: 72
+        color: "transparent"
+        visible: false
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: 10
+            radius: 20
+            color: Qt.rgba(1, 1, 1, 0.16)
+            border.color: Qt.rgba(1, 1, 1, 0.35)
+            Text { anchors.centerIn: parent; text: "Search"; color: "white" }
+        }
+    }
+}
