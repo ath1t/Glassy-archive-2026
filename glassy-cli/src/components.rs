@@ -1,10 +1,10 @@
-// Component enable-key mapping ported from presets/components.sh.
+// Component enable-key mapping, verified against extension schema.
 pub const COMPONENT_KEYS: &[(&str, &str)] = &[
-    ("dock", "enable-dock"),
-    ("menubar", "enable-menu"),
-    ("quick-settings", "enable-quick-settings"),
-    ("menus", "enable-panel-menu"),
-    ("notifications", "enable-notification"),
+    ("dock", "enable-dock-glass"),
+    ("menubar", "enable-menu-glass"),
+    ("quick-settings", "enable-quick-settings-glass"),
+    ("menus", "enable-desktop-menu-glass"),
+    ("notifications", "enable-notification-glass"),
     ("traffic-lights", ""),
     ("lockscreen", ""),
     ("clock", "enable-glass-clock"),
