@@ -1,6 +1,6 @@
 # Glassy Roadmap
 
-Current: **v2.11.0** (GNOME Liquid Glass, bash installer, modular menu,
+Current: **v2.12.0** (GNOME Liquid Glass, bash installer, modular menu,
 standalone dock/panel/taskbar, dconf reset).
 
 ## v3.0 — Rust CLI
