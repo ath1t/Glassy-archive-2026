@@ -42,3 +42,30 @@ Scope {
         }
     }
 }
+// Dock: bottom glass pill (layer-shell compositors only).
+Scope {
+    Variants {
+        model: Quickshell.screens
+        PanelWindow {
+            required property var modelData
+            screen: modelData
+            anchors { bottom: true }
+            implicitWidth: 420
+            implicitHeight: 64
+            color: "transparent"
+            Rectangle {
+                anchors.fill: parent
+                anchors.margins: 8
+                radius: 24
+                color: Qt.rgba(1, 1, 1, 0.14)
+                border.color: Qt.rgba(1, 1, 1, 0.35)
+                Text {
+                    anchors.centerIn: parent
+                    text: "Glassy Dock"
+                    color: "white"
+                    font.pixelSize: 13
+                }
+            }
+        }
+    }
+}
