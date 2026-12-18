@@ -40,6 +40,7 @@ fn parse(args: &[String]) -> Result<Action, String> {
             "--dash-to-panel" => return Ok(Action::Extension("dash-to-panel@jderose9.github.com", 1160)),
             "--simple-taskbar" => return Ok(Action::Extension("simple-taskbar@thiagoabeling", 10448)),
             "--reset" => return Ok(Action::Reset),
+            "--hyprland" => return Ok(Action::Extension("hyprland", 0)),
             "--list" => return Ok(Action::List),
             other => return Err(format!("unknown option: {other}")),
         }

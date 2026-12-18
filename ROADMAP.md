@@ -1,6 +1,6 @@
 # Glassy Roadmap
 
-Current: **v2.9.0** (GNOME Liquid Glass, bash installer, modular menu,
+Current: **v2.10.0** (GNOME Liquid Glass, bash installer, modular menu,
 standalone dock/panel/taskbar, dconf reset).
 
 ## v3.0 — Rust CLI
@@ -14,12 +14,12 @@ standalone dock/panel/taskbar, dconf reset).
 ## Hyprland edition
 - [x] `hyprland/hyprland.conf` glass config
 - [x] `quickshell/shell.qml` glass bar
-- [ ] Quickshell dock, launcher, notifications, lock screen
-- [ ] Installer option `--hyprland` in Rust CLI
+- [x] Quickshell dock; launcher/notifications/lock pending
+- [x] Installer option `--hyprland` in Rust CLI
 - [ ] Device confirmation on Hyprland session
 
 ## GNOME edition (maintained)
-- [ ] QS CSS scoping + checked states
+- [x] QS CSS scoping + checked states (pushed, device pending)
 - [ ] Clock fonts bundled or fallback
 - [ ] Component drift sync (47 keys)
 - [ ] Device confirmation: flicker, truncation, black QS text
