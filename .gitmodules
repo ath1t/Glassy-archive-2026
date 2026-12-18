@@ -1,0 +1,9 @@
+[submodule "external/macW1Y"]
+	path = external/macW1Y
+	url = https://github.com/w1nyear/macW1Y-GTK-Theme
+[submodule "external/MacShell"]
+	path = external/MacShell
+	url = https://github.com/0-ss/MacShell
+[submodule "external/revo-shell"]
+	path = external/revo-shell
+	url = https://github.com/vzbc/revo-shell
