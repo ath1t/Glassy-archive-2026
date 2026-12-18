@@ -105,7 +105,10 @@ fn main() -> ExitCode {
             }
             match action {
                 Action::List => println!("{}", COMPONENTS.join(" ")),
-                Action::DockOnly => println!("Dash to Dock only (alpha: not yet implemented)"),
+                Action::DockOnly => match install_dock_only() {
+                    Ok(()) => println!("Dash to Dock installed. Log out/in if not visible."),
+                    Err(e) => { eprintln!("error: {e}"); return ExitCode::FAILURE; }
+                }
                 Action::Extension(uuid, id) => println!("{uuid} (ego {id}, alpha)"),
                 Action::Reset => println!("reset (alpha: not yet implemented)"),
                 Action::Only(list) => println!("components: {} (alpha)", list.join(",")),
