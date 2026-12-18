@@ -154,3 +154,18 @@ fn download_verified(url: &str, dest: &str, sha256: &str) -> Result<(), String> 
     let got = String::from_utf8_lossy(&out.stdout);
     if got.starts_with(sha256) { Ok(()) } else { Err("checksum mismatch".into()) }
 }
+
+#[allow(dead_code)]
+fn apply_preset(schema_dir: &str) -> Result<(), String> {
+    for (key, value) in preset::PRESET {
+        let status = std::process::Command::new("gsettings")
+            .env("GSETTINGS_SCHEMA_DIR", schema_dir)
+            .args(["set", "org.gnome.shell.extensions.liquid-glass@thinkingcoding1231.gmail.com", key, value])
+            .status()
+            .map_err(|e| e.to_string())?;
+        if !status.success() {
+            return Err(format!("gsettings set {key} failed"));
+        }
+    }
+    Ok(())
+}
