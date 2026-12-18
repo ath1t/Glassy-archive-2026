@@ -1,6 +1,6 @@
-mod preset;
 //! Glassy CLI v3.0-alpha: flag parity with get.sh, no Liquid Glass in
 //! standalone paths. Std-only for now; download/gsettings land in beta.
+mod preset;
 use std::env;
 use std::process::ExitCode;
 
