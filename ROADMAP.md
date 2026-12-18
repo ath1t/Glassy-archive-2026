@@ -24,6 +24,11 @@ standalone dock/panel/taskbar, dconf reset).
 - [ ] Component drift sync (47 keys)
 - [ ] Device confirmation: flicker, truncation, black QS text
 
+## Wayland requirement
+- GNOME edition: Wayland session required (log out/in after install).
+- Hyprland edition: Wayland-native by design.
+- X11 is not supported.
+
 ## Non-goals
 - Literal 100% macOS (different WM, no Apple assets)
 - Quickshell on GNOME (Mutter has no layer-shell)
