@@ -142,3 +142,14 @@ fn run(cmd: &str, args: &[&str]) -> Result<(), String> {
         .map_err(|e| format!("{cmd}: {e}"))?;
     if status.success() { Ok(()) } else { Err(format!("{cmd} exited {status}")) }
 }
+
+#[allow(dead_code)]
+fn download_verified(url: &str, dest: &str, sha256: &str) -> Result<(), String> {
+    run("curl", &["-fsSL", url, "-o", dest])?;
+    let out = std::process::Command::new("sha256sum")
+        .arg(dest)
+        .output()
+        .map_err(|e| e.to_string())?;
+    let got = String::from_utf8_lossy(&out.stdout);
+    if got.starts_with(sha256) { Ok(()) } else { Err("checksum mismatch".into()) }
+}
