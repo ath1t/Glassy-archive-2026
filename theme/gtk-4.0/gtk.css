@@ -3,3 +3,5 @@ window { border-radius: 16px; }
 headerbar { background: rgba(28,28,30,0.72); backdrop-filter: blur(20px); }
 button { border-radius: 10px; }
 button.suggested-action { background: #0a84ff; color: white; }
+entry { border-radius: 10px; background: rgba(255,255,255,0.08); }
+.sidebar { background: rgba(28,28,30,0.6); }
