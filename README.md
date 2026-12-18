@@ -54,4 +54,4 @@ Installer, preset, and packaging by Thio.
 
 ## License
 
-MIT. No Apple assets, fonts, or icons are bundled.
+GPLv3. Upstream extension MIT (see NOTICE). No Apple assets, fonts, or icons are bundled.
