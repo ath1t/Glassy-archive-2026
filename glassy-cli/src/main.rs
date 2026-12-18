@@ -132,3 +132,13 @@ mod tests {
     #[test] fn empty_rejected() { assert!(parse(&args(&["--only", " "])).is_err()); }
     #[test] fn conflict_rejected() { assert!(parse(&args(&["--only", "dock", "--skip", "system"])).is_err()); }
 }
+
+// Beta helpers: subprocess wrappers with propagated errors.
+#[allow(dead_code)]
+fn run(cmd: &str, args: &[&str]) -> Result<(), String> {
+    let status = std::process::Command::new(cmd)
+        .args(args)
+        .status()
+        .map_err(|e| format!("{cmd}: {e}"))?;
+    if status.success() { Ok(()) } else { Err(format!("{cmd} exited {status}")) }
+}
