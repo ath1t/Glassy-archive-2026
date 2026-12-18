@@ -169,3 +169,15 @@ fn apply_preset(schema_dir: &str) -> Result<(), String> {
     }
     Ok(())
 }
+
+#[allow(dead_code)]
+fn install_dock_only() -> Result<(), String> {
+    let home = env::var("HOME").map_err(|_| "HOME unset".to_string())?;
+    let dest = format!("{home}/.local/share/gnome-shell/extensions/dash-to-dock@micxgx.gmail.com");
+    run("git", &["clone", "--depth", "1", "https://github.com/ubuntu/dash-to-dock.git", "/tmp/glassy-dock-src"])?;
+    run("mkdir", &["-p", &dest])?;
+    run("cp", &["-r", "/tmp/glassy-dock-src/.", &dest])?;
+    let _ = run("gnome-extensions", &["disable", "ubuntu-dock@ubuntu.com"]);
+    let _ = run("gnome-extensions", &["disable", "liquid-glass@thinkingcoding1231.gmail.com"]);
+    run("gnome-extensions", &["enable", "dash-to-dock@micxgx.gmail.com"])
+}
