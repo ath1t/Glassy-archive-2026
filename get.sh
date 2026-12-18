@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Glassy one-line installer with auto-fix.
+# Glassy one-line installer with auto-fix. Wayland required.
+# Rust CLI alpha: https://github.com/ath1t/Glassy/releases/tag/v3.0.0-alpha.2
 #
 #   curl -fsSL https://raw.githubusercontent.com/ath1t/Glassy/main/get.sh | bash
 #
