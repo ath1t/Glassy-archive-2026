@@ -139,7 +139,8 @@ if [ "$GLASSY_ONLY" = "dock" ]; then
   exit $?
 fi
 # Reset-only: use local copy if present, no download/install first.
-if [ "${GLASSY_RESET:-0}" = "1" ] && [ "${GLASSY_GET_DRY_RUN:-0}" = "0" ]; then
+if [ "${GLASSY_RESET:-0}" = "1" ] && [ "${GLASSY_GET_DRY_RUN:-0}" != "0" ]; then echo "[dry-run] would back up dconf and reset /org/gnome/"; exit 0; fi
+if [ "${GLASSY_RESET:-0}" = "1" ]; then
   # Fresh reset first; local copy only as offline fallback.
   if command -v curl >/dev/null 2>&1 && curl -fsSL "https://raw.githubusercontent.com/ath1t/Glassy/$REF/reset.sh" | bash; then
     :
