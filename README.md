@@ -33,7 +33,7 @@ Log out and back in after installing (Wayland).
 
 ## Editions
 
-- **GNOME** — Liquid Glass extension + macOS preset (current, v2.9.0)
+- **GNOME** — Liquid Glass extension + macOS preset (current, v2.10.0)
 - **Hyprland** — `hyprland/hyprland.conf` + `quickshell/shell.qml` glass bar
 - **Rust CLI** — `glassy-cli/` v3 alpha, replacing bash installer
 
