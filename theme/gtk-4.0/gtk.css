@@ -1,0 +1,5 @@
+/* Glassy GTK4 — macOS taste, original code */
+window { border-radius: 16px; }
+headerbar { background: rgba(28,28,30,0.72); backdrop-filter: blur(20px); }
+button { border-radius: 10px; }
+button.suggested-action { background: #0a84ff; color: white; }
